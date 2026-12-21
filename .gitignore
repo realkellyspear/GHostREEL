@@ -1,0 +1,29 @@
+# Build & release artifacts
+dist/
+build/
+release/
+*.spec
+*.exe
+*.zip
+
+# Runtimes, models, and generated outputs
+engines/
+models/
+outputs/
+*.gguf
+*.safetensors
+*.part
+
+# Python & virtual environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local user settings & logs
+ghost_reel_settings.json
+*.log
+
+# Internal planning docs & archival PDFs
+AGENTS.md
+docs/

@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "engine": "stable-diffusion.cpp",
+  "repo": "leejet/stable-diffusion.cpp",
+  "pinned_tag": "master-1278-f5917dd",
+  "commit": "f5917dd",
+  "published_at": "2026-12-20T16:37:07Z",
+  "license": "MIT",
+  "backends": {
+    "vulkan": {
+      "label": "Vulkan (Universal — NVIDIA, AMD, Intel)",
+      "vendors": ["nvidia", "amd", "intel"],
+      "min_nvidia_driver": null,
+      "archives": [
+        {
+          "filename": "sd-master-f5917dd-bin-win-vulkan-x64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1278-f5917dd/sd-master-f5917dd-bin-win-vulkan-x64.zip",
+          "size_bytes": 32800677,
+          "sha256": "0c2b339282763ffcaba16ea177e5176fb6cb11f3370c48610bb255f7c234afc4"
+        }
+      ]
+    },
+    "cuda12": {
+      "label": "CUDA 12.8 (NVIDIA RTX 20/30/40/50)",
+      "vendors": ["nvidia"],
+      "min_nvidia_driver": 572.61,
+      "archives": [
+        {
+          "filename": "sd-master-f5917dd-bin-win-cuda12-x64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1278-f5917dd/sd-master-f5917dd-bin-win-cuda12-x64.zip",
+          "size_bytes": 445938425,
+          "sha256": "dc814cb8bdb7e07225e1d354fdcf4dc281617fe4c1f56cad241c31aa18afd420"
+        },
+        {
+          "filename": "cudart-sd-bin-win-cu12-x64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1278-f5917dd/cudart-sd-bin-win-cu12-x64.zip",
+          "size_bytes": 563452046,
+          "sha256": "fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d"
+        }
+      ]
+    },
+    "rocm10": {
+      "label": "ROCm 10.1 (AMD RDNA 3 / 3.5 / 4)",
+      "vendors": ["amd"],
+      "min_nvidia_driver": null,
+      "archives": [
+        {
+          "filename": "sd-master-f5917dd-bin-win-rocm-10.1.0-x64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1278-f5917dd/sd-master-f5917dd-bin-win-rocm-10.1.0-x64.zip",
+          "size_bytes": 296787243,
+          "sha256": "abc3c15324fb72aa5cb2440544f77313d585ac6dbafc80ef2588fbb40c4e6994"
+        }
+      ]
+    },
+    "cpu": {
+      "label": "CPU Only (Fallback)",
+      "vendors": ["nvidia", "amd", "intel", "unknown"],
+      "min_nvidia_driver": null,
+      "archives": [
+        {
+          "filename": "sd-master-f5917dd-bin-win-cpu-x64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1278-f5917dd/sd-master-f5917dd-bin-win-cpu-x64.zip",
+          "size_bytes": 20719875,
+          "sha256": "df424fb3bbbc8424d8d18ee2cc4db5109017bac4919e2da1466709e334a17eef"
+        }
+      ]
+    }
+  }
+}

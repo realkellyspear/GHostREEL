@@ -1,0 +1,897 @@
+{
+  "schema_version": "2.0.0",
+  "catalog_updated": "2026-12-20T19:00:00Z",
+  "artifacts": {
+    "dit_z_image_turbo_int8": {
+      "role": "diffusion_model",
+      "sdcpp_subdir": "diffusion_models",
+      "filename": "z_image_turbo_int8_convrot.safetensors",
+      "format": "int8_convrot",
+      "size_bytes": 6201001296,
+      "sha256": "be517ebd47c912a5626a588e1aeea43e6be4a43c0cdcd2b48a2a780d9f358635",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "dit_z_image_turbo_q4km": {
+      "role": "diffusion_model",
+      "sdcpp_subdir": "diffusion_models",
+      "filename": "z-image-turbo-Q4_K_M.gguf",
+      "format": "gguf_q4_k_m",
+      "size_bytes": 3850130496,
+      "sha256": "4ab6bceb1f0b82c9e725f123848018eac662a6fc1d467c019e13e701afb7b55c",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q4_K_M.gguf",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "te_qwen3_4b_q4km": {
+      "role": "llm",
+      "sdcpp_subdir": "text_encoders",
+      "filename": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "format": "gguf_q4_k_m",
+      "size_bytes": 2497281120,
+      "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "te_qwen3_4b_q8": {
+      "role": "llm",
+      "sdcpp_subdir": "text_encoders",
+      "filename": "Qwen3-4B-Instruct-2507-Q8_0.gguf",
+      "format": "gguf_q8_0",
+      "size_bytes": 4280405600,
+      "sha256": "391c1e410fd9f4cf2de2b510273b56a84c19ce18f4fa3bfb3774031dac4ef068",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q8_0.gguf",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "vae_flux1_ae": {
+      "role": "vae",
+      "sdcpp_subdir": "vae",
+      "filename": "ae.safetensors",
+      "format": "safetensors",
+      "size_bytes": 335304388,
+      "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "dit_wan22_ti2v_5b_fp16": {
+      "role": "diffusion_model",
+      "sdcpp_subdir": "diffusion_models",
+      "filename": "wan2.2_ti2v_5B_fp16.safetensors",
+      "format": "fp16",
+      "size_bytes": 9999658848,
+      "sha256": "456f901338bd9eadbded3828b819109a9b68e8a525ca5cf8d0049a69fcfeca1e",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "dit_wan22_ti2v_5b_q4km": {
+      "role": "diffusion_model",
+      "sdcpp_subdir": "diffusion_models",
+      "filename": "Wan2.2-TI2V-5B-Q4_K_M.gguf",
+      "format": "gguf_q4_k_m",
+      "size_bytes": 3433116000,
+      "sha256": "95b19697b7f98e65b0a543640e9ca7b4dfec32e2a6e3731e8e10708be52655e2",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Wan2.2-TI2V-5B-GGUF/resolve/main/Wan2.2-TI2V-5B-Q4_K_M.gguf",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "dit_wan22_a14b_low_q4km": {
+      "role": "diffusion_model",
+      "sdcpp_subdir": "diffusion_models",
+      "filename": "Wan2.2-T2V-A14B-LowNoise-Q4_K_M.gguf",
+      "format": "gguf_q4_k_m",
+      "size_bytes": 9650090496,
+      "sha256": "091a5bae02e14aa016bc9b10a7892efda4c629346b81c5dcebbe30ea2ac8923a",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/resolve/main/LowNoise/Wan2.2-T2V-A14B-LowNoise-Q4_K_M.gguf",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "dit_wan22_a14b_high_q4km": {
+      "role": "high_noise_diffusion_model",
+      "sdcpp_subdir": "diffusion_models",
+      "filename": "Wan2.2-T2V-A14B-HighNoise-Q4_K_M.gguf",
+      "format": "gguf_q4_k_m",
+      "size_bytes": 9650090496,
+      "sha256": "e0c490c6e316fd91ff52034e4ca66b825717e33ff11624585c0ccfcb5d410c59",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/resolve/main/HighNoise/Wan2.2-T2V-A14B-HighNoise-Q4_K_M.gguf",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "lora_wan22_a14b_t2v_low_4step": {
+      "role": "lora",
+      "sdcpp_subdir": "loras",
+      "filename": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+      "format": "safetensors",
+      "size_bytes": 1226977424,
+      "sha256": "ec95216e614b3c132c11bfb387b11feedf62163150ccc9068bca8a189771e75a",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "lora_wan22_a14b_t2v_high_4step": {
+      "role": "lora_high_noise",
+      "sdcpp_subdir": "loras",
+      "filename": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+      "format": "safetensors",
+      "size_bytes": 1226977424,
+      "sha256": "698321cb86bd30c4af06c9b84e656a1048c8cb54e06d50694536fb5de37fde41",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "te_umt5_xxl_int8": {
+      "role": "t5xxl",
+      "sdcpp_subdir": "text_encoders",
+      "filename": "umt5_xxl_int8_convrot.safetensors",
+      "format": "int8_convrot",
+      "size_bytes": 5690749617,
+      "sha256": "79e9ab4946df522669350682a59efd9d9cf4f5db84b2e6f7e4e56d3647247c57",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/text_encoders/umt5_xxl_int8_convrot.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "te_umt5_xxl_fp8": {
+      "role": "t5xxl",
+      "sdcpp_subdir": "text_encoders",
+      "filename": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "format": "fp8",
+      "size_bytes": 6735906897,
+      "sha256": "c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "vae_wan22_ti2v": {
+      "role": "vae",
+      "sdcpp_subdir": "vae",
+      "filename": "wan2.2_vae.safetensors",
+      "format": "safetensors",
+      "size_bytes": 1409400960,
+      "sha256": "e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "vae_wan21": {
+      "role": "vae",
+      "sdcpp_subdir": "vae",
+      "filename": "wan_2.1_vae.safetensors",
+      "format": "safetensors",
+      "size_bytes": 253815318,
+      "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "dit_qwen_image_21_turbo_int8": {
+      "role": "diffusion_model",
+      "sdcpp_subdir": "diffusion_models",
+      "filename": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "format": "int8_convrot",
+      "size_bytes": 7256787829,
+      "sha256": "8144a0182964aa8403ad6dbc011db837304167d235161b9aabaa8532e967314c",
+      "license_id": "qwen-research-2026",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "dit_qwen_image_21_turbo_q4km": {
+      "role": "diffusion_model",
+      "sdcpp_subdir": "diffusion_models",
+      "filename": "qwen-image-2.1-turbo-Q4_K_M.gguf",
+      "format": "gguf_q4_k_m",
+      "size_bytes": 4199565120,
+      "sha256": "8940e8b522af886e0c0f5afddf720e82dd223cb9a43580b5f61c4d740452ac20",
+      "license_id": "qwen-research-2026",
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-Turbo-GGUF/resolve/main/qwen-image-2.1-turbo-Q4_K_M.gguf",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "te_qwen3vl_8b_int8": {
+      "role": "llm",
+      "sdcpp_subdir": "text_encoders",
+      "filename": "qwen3vl_8b_int8_convrot.safetensors",
+      "format": "int8_convrot",
+      "size_bytes": 9350798360,
+      "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "te_qwen3vl_8b_q4km": {
+      "role": "llm",
+      "sdcpp_subdir": "text_encoders",
+      "filename": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+      "format": "gguf_q4_k_m",
+      "size_bytes": 5027784800,
+      "sha256": "67d1659bfe71b89d50b45a4ad1a9e5b997e5bb16ce5da66a6a6167abd569e9e2",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/resolve/main/Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "vae_qwen_image_21": {
+      "role": "vae",
+      "sdcpp_subdir": "vae",
+      "filename": "qwen_image_2.1_vae_bf16.safetensors",
+      "format": "safetensors",
+      "size_bytes": 675509688,
+      "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+      "license_id": "qwen-research-2026",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "dit_qwen_image_2512_q4km": {
+      "role": "diffusion_model",
+      "sdcpp_subdir": "diffusion_models",
+      "filename": "qwen-image-2512-Q4_K_M.gguf",
+      "format": "gguf_q4_k_m",
+      "size_bytes": 13299575328,
+      "sha256": "134aa66a4cb27b46e7528486a37d87736a03e48cea6ba88e5de2068543ec6bcc",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Qwen-Image-2512-GGUF/resolve/main/qwen-image-2512-Q4_K_M.gguf",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "te_qwen25vl_7b_q4km": {
+      "role": "llm",
+      "sdcpp_subdir": "text_encoders",
+      "filename": "Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf",
+      "format": "gguf_q4_k_m",
+      "size_bytes": 4683072384,
+      "sha256": "d16776dcd9a28d42758c2958ed3a752aabf20a305252cd64ff2be72b4a78c503",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    },
+    "vae_qwen_image_2512": {
+      "role": "vae",
+      "sdcpp_subdir": "vae",
+      "filename": "qwen_image_vae.safetensors",
+      "format": "safetensors",
+      "size_bytes": 253806246,
+      "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+      "license_id": "apache-2.0",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+          "auth": "none",
+          "priority": 1
+        }
+      ]
+    }
+  },
+  "bundles": [
+    {
+      "id": "z-image-turbo-int8",
+      "display_name": "Z-Image-Turbo (Fast Image, INT8)",
+      "family": "z-image-turbo",
+      "quant_tier": "int8_convrot",
+      "modality": "image",
+      "catalog_tier": "default_zero_login",
+      "downgrade_bundle_id": "z-image-turbo-q4km",
+      "backend": "sdcpp",
+      "min_sdcpp_build": "master-1220",
+      "hardware_requirements": {
+        "min_vram_gib": 6.0,
+        "recommended_vram_gib": 12.0,
+        "min_system_ram_gib": 16.0,
+        "required_vendors": ["nvidia", "amd", "intel"],
+        "min_nvidia_sm": null,
+        "exclude_quant_on_non_blackwell": false
+      },
+      "check_fit_profile": {
+        "vae_compression": [1, 16, 16],
+        "patch_size": [1, 1],
+        "hidden_dim": 3840,
+        "dit_layers": 30,
+        "residency_alpha": 1.05,
+        "cfg_batch_default": 1,
+        "prefix_kv_per_4k_f16_gib": 0.0,
+        "moe_active_experts": 1
+      },
+      "components": {
+        "diffusion_model": "dit_z_image_turbo_int8",
+        "llm": "te_qwen3_4b_q8",
+        "vae": "vae_flux1_ae"
+      },
+      "license_policy": {
+        "license_id": "apache-2.0",
+        "badge": "Apache 2.0",
+        "commercial_status": "unrestricted",
+        "revenue_cap_usd": null,
+        "geo_excluded_iso2": [],
+        "requires_hf_gate": false,
+        "requires_clickwrap": false,
+        "requires_notice_file": false,
+        "requires_content_filter_for_commercial": false,
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "license_text": "",
+        "notice_text": ""
+      },
+      "execution": {
+        "sdcpp_recipe": "z-image-turbo",
+        "defaults": {
+          "steps": 8,
+          "cfg_scale": 1.0,
+          "sampling_method": "euler",
+          "width": 1024,
+          "height": 1024
+        },
+        "constraints": {
+          "dim_multiple": 16,
+          "frame_rule": null,
+          "max_ref_images": 0
+        },
+        "extra_cli_flags": ["--attn-type", "auto"]
+      }
+    },
+    {
+      "id": "z-image-turbo-q4km",
+      "display_name": "Z-Image-Turbo (Fast Image, Q4_K_M)",
+      "family": "z-image-turbo",
+      "quant_tier": "Q4_K_M",
+      "modality": "image",
+      "catalog_tier": "default_zero_login",
+      "downgrade_bundle_id": null,
+      "backend": "sdcpp",
+      "min_sdcpp_build": "master-1220",
+      "hardware_requirements": {
+        "min_vram_gib": 4.0,
+        "recommended_vram_gib": 8.0,
+        "min_system_ram_gib": 16.0,
+        "required_vendors": ["nvidia", "amd", "intel"],
+        "min_nvidia_sm": null,
+        "exclude_quant_on_non_blackwell": false
+      },
+      "check_fit_profile": {
+        "vae_compression": [1, 16, 16],
+        "patch_size": [1, 1],
+        "hidden_dim": 3840,
+        "dit_layers": 30,
+        "residency_alpha": 1.05,
+        "cfg_batch_default": 1,
+        "prefix_kv_per_4k_f16_gib": 0.0,
+        "moe_active_experts": 1
+      },
+      "components": {
+        "diffusion_model": "dit_z_image_turbo_q4km",
+        "llm": "te_qwen3_4b_q4km",
+        "vae": "vae_flux1_ae"
+      },
+      "license_policy": {
+        "license_id": "apache-2.0",
+        "badge": "Apache 2.0",
+        "commercial_status": "unrestricted",
+        "revenue_cap_usd": null,
+        "geo_excluded_iso2": [],
+        "requires_hf_gate": false,
+        "requires_clickwrap": false,
+        "requires_notice_file": false,
+        "requires_content_filter_for_commercial": false,
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "license_text": "",
+        "notice_text": ""
+      },
+      "execution": {
+        "sdcpp_recipe": "z-image-turbo",
+        "defaults": {
+          "steps": 8,
+          "cfg_scale": 1.0,
+          "sampling_method": "euler",
+          "width": 1024,
+          "height": 1024
+        },
+        "constraints": {
+          "dim_multiple": 16,
+          "frame_rule": null,
+          "max_ref_images": 0
+        },
+        "extra_cli_flags": ["--attn-type", "auto"]
+      }
+    },
+    {
+      "id": "wan22-ti2v-5b-fp16",
+      "display_name": "Wan 2.2 TI2V-5B (Silent Video, FP16)",
+      "family": "wan22-ti2v-5b",
+      "quant_tier": "FP16",
+      "modality": "video",
+      "catalog_tier": "default_zero_login",
+      "downgrade_bundle_id": "wan22-ti2v-5b-q4km",
+      "backend": "sdcpp",
+      "min_sdcpp_build": "master-1220",
+      "hardware_requirements": {
+        "min_vram_gib": 8.0,
+        "recommended_vram_gib": 16.0,
+        "min_system_ram_gib": 32.0,
+        "required_vendors": ["nvidia", "amd", "intel"],
+        "min_nvidia_sm": null,
+        "exclude_quant_on_non_blackwell": false
+      },
+      "check_fit_profile": {
+        "vae_compression": [4, 16, 16],
+        "patch_size": [1, 2],
+        "hidden_dim": 3072,
+        "dit_layers": 30,
+        "residency_alpha": 1.05,
+        "cfg_batch_default": 2,
+        "prefix_kv_per_4k_f16_gib": 0.0,
+        "moe_active_experts": 1
+      },
+      "components": {
+        "diffusion_model": "dit_wan22_ti2v_5b_fp16",
+        "t5xxl": "te_umt5_xxl_int8",
+        "vae": "vae_wan22_ti2v"
+      },
+      "license_policy": {
+        "license_id": "apache-2.0",
+        "badge": "Apache 2.0",
+        "commercial_status": "unrestricted",
+        "revenue_cap_usd": null,
+        "geo_excluded_iso2": [],
+        "requires_hf_gate": false,
+        "requires_clickwrap": false,
+        "requires_notice_file": false,
+        "requires_content_filter_for_commercial": false,
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "license_text": "",
+        "notice_text": ""
+      },
+      "execution": {
+        "sdcpp_recipe": "wan22-ti2v-5b",
+        "defaults": {
+          "steps": 25,
+          "cfg_scale": 5.0,
+          "sampling_method": "euler",
+          "width": 1280,
+          "height": 704,
+          "video_frames": 121,
+          "fps": 24
+        },
+        "constraints": {
+          "dim_multiple": 16,
+          "frame_rule": "4n+1",
+          "max_ref_images": 1
+        },
+        "extra_cli_flags": ["--attn-type", "auto", "--vae-tiling", "--temporal-tiling"]
+      }
+    },
+    {
+      "id": "wan22-ti2v-5b-q4km",
+      "display_name": "Wan 2.2 TI2V-5B (Silent Video, Q4_K_M)",
+      "family": "wan22-ti2v-5b",
+      "quant_tier": "Q4_K_M",
+      "modality": "video",
+      "catalog_tier": "default_zero_login",
+      "downgrade_bundle_id": null,
+      "backend": "sdcpp",
+      "min_sdcpp_build": "master-1220",
+      "hardware_requirements": {
+        "min_vram_gib": 6.0,
+        "recommended_vram_gib": 12.0,
+        "min_system_ram_gib": 24.0,
+        "required_vendors": ["nvidia", "amd", "intel"],
+        "min_nvidia_sm": null,
+        "exclude_quant_on_non_blackwell": false
+      },
+      "check_fit_profile": {
+        "vae_compression": [4, 16, 16],
+        "patch_size": [1, 2],
+        "hidden_dim": 3072,
+        "dit_layers": 30,
+        "residency_alpha": 1.05,
+        "cfg_batch_default": 2,
+        "prefix_kv_per_4k_f16_gib": 0.0,
+        "moe_active_experts": 1
+      },
+      "components": {
+        "diffusion_model": "dit_wan22_ti2v_5b_q4km",
+        "t5xxl": "te_umt5_xxl_int8",
+        "vae": "vae_wan22_ti2v"
+      },
+      "license_policy": {
+        "license_id": "apache-2.0",
+        "badge": "Apache 2.0",
+        "commercial_status": "unrestricted",
+        "revenue_cap_usd": null,
+        "geo_excluded_iso2": [],
+        "requires_hf_gate": false,
+        "requires_clickwrap": false,
+        "requires_notice_file": false,
+        "requires_content_filter_for_commercial": false,
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "license_text": "",
+        "notice_text": ""
+      },
+      "execution": {
+        "sdcpp_recipe": "wan22-ti2v-5b",
+        "defaults": {
+          "steps": 25,
+          "cfg_scale": 5.0,
+          "sampling_method": "euler",
+          "width": 832,
+          "height": 480,
+          "video_frames": 81,
+          "fps": 24
+        },
+        "constraints": {
+          "dim_multiple": 16,
+          "frame_rule": "4n+1",
+          "max_ref_images": 1
+        },
+        "extra_cli_flags": ["--attn-type", "auto", "--vae-tiling", "--temporal-tiling"]
+      }
+    },
+    {
+      "id": "wan22-a14b-q4km",
+      "display_name": "Wan 2.2 A14B MoE (Silent Video, Q4_K_M + 4-Step LoRA)",
+      "family": "wan22-a14b",
+      "quant_tier": "Q4_K_M",
+      "modality": "video",
+      "catalog_tier": "default_zero_login",
+      "downgrade_bundle_id": "wan22-ti2v-5b-q4km",
+      "backend": "sdcpp",
+      "min_sdcpp_build": "master-1220",
+      "hardware_requirements": {
+        "min_vram_gib": 12.0,
+        "recommended_vram_gib": 16.0,
+        "min_system_ram_gib": 32.0,
+        "required_vendors": ["nvidia", "amd", "intel"],
+        "min_nvidia_sm": null,
+        "exclude_quant_on_non_blackwell": false
+      },
+      "check_fit_profile": {
+        "vae_compression": [4, 8, 8],
+        "patch_size": [1, 2],
+        "hidden_dim": 5120,
+        "dit_layers": 40,
+        "residency_alpha": 1.05,
+        "cfg_batch_default": 2,
+        "prefix_kv_per_4k_f16_gib": 0.0,
+        "moe_active_experts": 1
+      },
+      "components": {
+        "diffusion_model": "dit_wan22_a14b_low_q4km",
+        "high_noise_diffusion_model": "dit_wan22_a14b_high_q4km",
+        "t5xxl": "te_umt5_xxl_int8",
+        "vae": "vae_wan21",
+        "lora": "lora_wan22_a14b_t2v_low_4step",
+        "lora_high_noise": "lora_wan22_a14b_t2v_high_4step"
+      },
+      "license_policy": {
+        "license_id": "apache-2.0",
+        "badge": "Apache 2.0",
+        "commercial_status": "unrestricted",
+        "revenue_cap_usd": null,
+        "geo_excluded_iso2": [],
+        "requires_hf_gate": false,
+        "requires_clickwrap": false,
+        "requires_notice_file": false,
+        "requires_content_filter_for_commercial": false,
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "license_text": "",
+        "notice_text": ""
+      },
+      "execution": {
+        "sdcpp_recipe": "wan22-t2v",
+        "defaults": {
+          "steps": 4,
+          "cfg_scale": 1.0,
+          "sampling_method": "euler",
+          "width": 832,
+          "height": 480,
+          "video_frames": 81,
+          "fps": 16
+        },
+        "constraints": {
+          "dim_multiple": 16,
+          "frame_rule": "4n+1",
+          "max_ref_images": 0
+        },
+        "extra_cli_flags": ["--attn-type", "auto", "--vae-tiling", "--temporal-tiling"]
+      }
+    },
+    {
+      "id": "qwen-image-21-turbo-int8",
+      "display_name": "Qwen-Image-2.1 Turbo (Image, INT8)",
+      "family": "qwen-image-2.1-turbo",
+      "quant_tier": "int8_convrot",
+      "modality": "image",
+      "catalog_tier": "ungated_restricted",
+      "downgrade_bundle_id": "qwen-image-21-turbo-q4km",
+      "backend": "sdcpp",
+      "min_sdcpp_build": "master-1220",
+      "hardware_requirements": {
+        "min_vram_gib": 8.0,
+        "recommended_vram_gib": 16.0,
+        "min_system_ram_gib": 24.0,
+        "required_vendors": ["nvidia", "amd", "intel"],
+        "min_nvidia_sm": null,
+        "exclude_quant_on_non_blackwell": false
+      },
+      "check_fit_profile": {
+        "vae_compression": [1, 16, 16],
+        "patch_size": [1, 1],
+        "hidden_dim": 3584,
+        "dit_layers": 32,
+        "residency_alpha": 1.05,
+        "cfg_batch_default": 1,
+        "prefix_kv_per_4k_f16_gib": 2.0,
+        "moe_active_experts": 1
+      },
+      "components": {
+        "diffusion_model": "dit_qwen_image_21_turbo_int8",
+        "llm": "te_qwen3vl_8b_int8",
+        "vae": "vae_qwen_image_21"
+      },
+      "license_policy": {
+        "license_id": "qwen-research-2026",
+        "badge": "Research / Non-Commercial",
+        "commercial_status": "non_commercial",
+        "revenue_cap_usd": null,
+        "geo_excluded_iso2": [],
+        "requires_hf_gate": false,
+        "requires_clickwrap": false,
+        "requires_notice_file": true,
+        "requires_content_filter_for_commercial": false,
+        "license_url": "https://github.com/QwenLM/Qwen-Image-2.1/blob/main/LICENSE",
+        "license_text": "Qwen Research License (Non-Commercial Research & Evaluation Only)\n\nThe Qwen-Image-2.1 model weights and dedicated VAE in this bundle are governed by the Qwen Research License dated September 20, 2026.\nCommercial use of the model weights requires a separate written license from Hangzhou Tongyi Lab.\nFor commercial image generation, use Apache 2.0 Qwen-Image-2512 or Z-Image-Turbo.\nFull license text: https://github.com/QwenLM/Qwen-Image-2.1/blob/main/LICENSE\n",
+        "notice_text": "NOTICE — Qwen-Image-2.1 Turbo (INT8)\n\nAttribution:\n- Model weights & RGBA VAE: Qwen / Hangzhou Tongyi Lab (Qwen Research License — Research / Non-Commercial).\n- Text encoder (Qwen3-VL-8B): Apache License 2.0.\n- Repackaged safetensors hosted by Comfy-Org/Qwen-Image-2.1.\n\nImportant: This bundle is restricted to non-commercial research and evaluation.\n"
+      },
+      "execution": {
+        "sdcpp_recipe": "qwen-image-21-turbo",
+        "defaults": {
+          "steps": 8,
+          "cfg_scale": 1.0,
+          "sampling_method": "euler",
+          "width": 1024,
+          "height": 1024
+        },
+        "constraints": {
+          "dim_multiple": 16,
+          "frame_rule": null,
+          "max_ref_images": 4
+        },
+        "extra_cli_flags": ["--attn-type", "auto"]
+      }
+    },
+    {
+      "id": "qwen-image-21-turbo-q4km",
+      "display_name": "Qwen-Image-2.1 Turbo (Image, Q4_K_M)",
+      "family": "qwen-image-2.1-turbo",
+      "quant_tier": "Q4_K_M",
+      "modality": "image",
+      "catalog_tier": "ungated_restricted",
+      "downgrade_bundle_id": null,
+      "backend": "sdcpp",
+      "min_sdcpp_build": "master-1220",
+      "hardware_requirements": {
+        "min_vram_gib": 6.0,
+        "recommended_vram_gib": 12.0,
+        "min_system_ram_gib": 16.0,
+        "required_vendors": ["nvidia", "amd", "intel"],
+        "min_nvidia_sm": null,
+        "exclude_quant_on_non_blackwell": false
+      },
+      "check_fit_profile": {
+        "vae_compression": [1, 16, 16],
+        "patch_size": [1, 1],
+        "hidden_dim": 3584,
+        "dit_layers": 32,
+        "residency_alpha": 1.05,
+        "cfg_batch_default": 1,
+        "prefix_kv_per_4k_f16_gib": 2.0,
+        "moe_active_experts": 1
+      },
+      "components": {
+        "diffusion_model": "dit_qwen_image_21_turbo_q4km",
+        "llm": "te_qwen3vl_8b_q4km",
+        "vae": "vae_qwen_image_21"
+      },
+      "license_policy": {
+        "license_id": "qwen-research-2026",
+        "badge": "Research / Non-Commercial",
+        "commercial_status": "non_commercial",
+        "revenue_cap_usd": null,
+        "geo_excluded_iso2": [],
+        "requires_hf_gate": false,
+        "requires_clickwrap": false,
+        "requires_notice_file": true,
+        "requires_content_filter_for_commercial": false,
+        "license_url": "https://github.com/QwenLM/Qwen-Image-2.1/blob/main/LICENSE",
+        "license_text": "Qwen Research License (Non-Commercial Research & Evaluation Only)\n\nThe Qwen-Image-2.1 model weights and dedicated VAE in this bundle are governed by the Qwen Research License dated September 20, 2026.\nCommercial use of the model weights requires a separate written license from Hangzhou Tongyi Lab.\nFor commercial image generation, use Apache 2.0 Qwen-Image-2512 or Z-Image-Turbo.\nFull license text: https://github.com/QwenLM/Qwen-Image-2.1/blob/main/LICENSE\n",
+        "notice_text": "NOTICE — Qwen-Image-2.1 Turbo (Q4_K_M)\n\nAttribution:\n- Model weights & RGBA VAE: Qwen / Hangzhou Tongyi Lab (Qwen Research License — Research / Non-Commercial).\n- Text encoder (Qwen3-VL-8B-Instruct GGUF): Apache License 2.0.\n- Quantized GGUF hosted by unsloth/Qwen-Image-2.1-Turbo-GGUF.\n\nImportant: This bundle is restricted to non-commercial research and evaluation.\n"
+      },
+      "execution": {
+        "sdcpp_recipe": "qwen-image-21-turbo",
+        "defaults": {
+          "steps": 8,
+          "cfg_scale": 1.0,
+          "sampling_method": "euler",
+          "width": 1024,
+          "height": 1024
+        },
+        "constraints": {
+          "dim_multiple": 16,
+          "frame_rule": null,
+          "max_ref_images": 4
+        },
+        "extra_cli_flags": ["--attn-type", "auto"]
+      }
+    },
+    {
+      "id": "qwen-image-2512-q4km",
+      "display_name": "Qwen-Image-2512 (Commercial Image, Q4_K_M)",
+      "family": "qwen-image-2512",
+      "quant_tier": "Q4_K_M",
+      "modality": "image",
+      "catalog_tier": "default_zero_login",
+      "downgrade_bundle_id": "z-image-turbo-q4km",
+      "backend": "sdcpp",
+      "min_sdcpp_build": "master-1220",
+      "hardware_requirements": {
+        "min_vram_gib": 10.0,
+        "recommended_vram_gib": 16.0,
+        "min_system_ram_gib": 24.0,
+        "required_vendors": ["nvidia", "amd", "intel"],
+        "min_nvidia_sm": null,
+        "exclude_quant_on_non_blackwell": false
+      },
+      "check_fit_profile": {
+        "vae_compression": [1, 16, 16],
+        "patch_size": [1, 1],
+        "hidden_dim": 3072,
+        "dit_layers": 60,
+        "residency_alpha": 1.05,
+        "cfg_batch_default": 2,
+        "prefix_kv_per_4k_f16_gib": 0.0,
+        "moe_active_experts": 1
+      },
+      "components": {
+        "diffusion_model": "dit_qwen_image_2512_q4km",
+        "llm": "te_qwen25vl_7b_q4km",
+        "vae": "vae_qwen_image_2512"
+      },
+      "license_policy": {
+        "license_id": "apache-2.0",
+        "badge": "Apache 2.0",
+        "commercial_status": "unrestricted",
+        "revenue_cap_usd": null,
+        "geo_excluded_iso2": [],
+        "requires_hf_gate": false,
+        "requires_clickwrap": false,
+        "requires_notice_file": false,
+        "requires_content_filter_for_commercial": false,
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "license_text": "",
+        "notice_text": ""
+      },
+      "execution": {
+        "sdcpp_recipe": "qwen-image",
+        "defaults": {
+          "steps": 25,
+          "cfg_scale": 4.0,
+          "sampling_method": "euler",
+          "width": 1024,
+          "height": 1024
+        },
+        "constraints": {
+          "dim_multiple": 16,
+          "frame_rule": null,
+          "max_ref_images": 0
+        },
+        "extra_cli_flags": ["--attn-type", "auto"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1674 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GHostREEL</title>
+  <link rel="icon" type="image/x-icon" href="/assets/ghost_reel.ico">
+  <link rel="icon" type="image/png" href="/assets/ghost_reel_white.png">
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg: #09090D;
+      --panel: #111116;
+      --raised: #18181F;
+      --inset: #0C0C11;
+      --border: #262630;
+      --border-strong: #3F3F4C;
+      --text: #FFFFFF;
+      --text-soft: #D4D4DC;
+      --muted: #9A9AA6;
+      --btn-bg: #FFFFFF;
+      --btn-ink: #09090D;
+      --btn-hover: #E4E4E8;
+      --badge-bg: #1E1E26;
+    }
+
+    html[data-theme="light"] {
+      --bg: #FFFFFF;
+      --panel: #F7F7F8;
+      --raised: #EFEFF2;
+      --inset: #FAFAFB;
+      --border: #D4D4D8;
+      --border-strong: #71717A;
+      --text: #09090D;
+      --text-soft: #27272A;
+      --muted: #52525B;
+      --btn-bg: #09090D;
+      --btn-ink: #FFFFFF;
+      --btn-hover: #27272A;
+      --badge-bg: #E4E4E7;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Collapsible Monochrome Side Rail */
+    .rail {
+      width: 64px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 12px 8px;
+      gap: 6px;
+      transition: width 0.18s ease;
+      overflow: hidden;
+    }
+    .rail.expanded { width: 212px; padding: 12px 10px; }
+
+    .rail-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 6px;
+      color: var(--text);
+      cursor: pointer;
+      width: 100%;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .rail.expanded .rail-brand { justify-content: center; padding: 6px; }
+    .rail-brand:hover { background: var(--raised); border-color: var(--border); }
+    .rail-logo { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }
+    .rail-banner { display: none; width: 100%; max-width: 168px; height: auto; object-fit: contain; }
+    .rail.expanded .rail-logo { display: none; }
+    .rail.expanded .rail-banner { display: block; }
+
+    input, textarea, .kv-val, .badge, .toast, #outputMeta, #gpuMeta, .stage-empty, .modal-card {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      height: 42px;
+      padding: 0 10px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .rail.expanded .nav-btn { justify-content: flex-start; }
+    .nav-btn:hover { background: var(--raised); color: var(--text); }
+    .nav-btn.active {
+      background: var(--raised);
+      color: var(--text);
+      border-color: var(--border-strong);
+      font-weight: 600;
+    }
+    .nav-label { display: none; }
+    .rail.expanded .nav-label { display: inline; }
+
+    .rail-spacer { flex: 1; }
+    .icon { width: 19px; height: 19px; flex-shrink: 0; }
+
+    /* Main Workspace */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 54px;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+    }
+    .topbar-title { font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+    .topbar-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+
+    .view {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px 28px;
+    }
+    .view.active { display: flex; flex-direction: column; gap: 18px; }
+
+    /* Studio Split */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 410px) 1fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+    }
+    @media (max-width: 900px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      background: var(--inset);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--border-strong); }
+    textarea { resize: vertical; min-height: 110px; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+    }
+    .badge-outline {
+      background: transparent;
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--raised);
+      color: var(--text);
+    }
+    .btn:hover { border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border-color: var(--btn-bg);
+    }
+    .btn-primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+    .btn-row { display: flex; gap: 10px; }
+    .btn-row .btn { flex: 1; }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--inset);
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .dropzone:hover, .dropzone.dragover { background: var(--raised); color: var(--text); }
+    .dropzone-preview {
+      max-width: 100%;
+      max-height: 92px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    details.advanced {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      background: var(--inset);
+    }
+    details.advanced summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      user-select: none;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* Stage */
+    .stage {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      min-height: 360px;
+      position: relative;
+      gap: 14px;
+    }
+    .stage-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 300px;
+    }
+    .stage-mascot { width: 88px; height: 88px; object-fit: contain; opacity: 0.92; }
+    .stage-media {
+      max-width: 100%;
+      max-height: calc(100vh - 220px);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text);
+      transition: width 0.2s ease;
+    }
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toast {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--raised);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hidden { display: none !important; }
+
+    /* Models & Gallery Grids */
+    .list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .gallery-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: var(--inset);
+      cursor: pointer;
+    }
+    .gallery-foot {
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      gap: 8px;
+    }
+    .gallery-actions { display: flex; gap: 6px; }
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover { background: var(--raised); border-color: var(--border-strong); }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 8px 14px;
+      font-size: 13px;
+    }
+    .kv-key { color: var(--muted); }
+    .kv-val { color: var(--text); font-weight: 500; word-break: break-all; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 13, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+    .lightbox img, .lightbox video {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Info / About Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 13, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 110;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      color: var(--text);
+    }
+    .modal-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+    }
+    .modal-banner {
+      width: 180px;
+      height: auto;
+      object-fit: contain;
+    }
+    .modal-tagline {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      letter-spacing: 0.04em;
+    }
+    .modal-card-wide {
+      max-width: 560px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .help-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .help-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .help-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .help-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 13px;
+    }
+    .help-term {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .help-desc {
+      color: var(--text-soft);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .modal-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .modal-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .modal-link-label {
+      color: var(--muted);
+      flex-shrink: 0;
+      min-width: 118px;
+    }
+    .link-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      text-align: right;
+      word-break: break-all;
+    }
+    .link-btn:hover { color: var(--text-soft); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="rail" id="rail">
+      <button class="rail-brand" id="railToggle" title="Toggle sidebar">
+        <img class="rail-logo" id="railLogo" src="/assets/ghost_reel_white.png" alt="GHostREEL">
+        <img class="rail-banner" id="railBanner" src="/assets/app_title_banner.png" alt="GHostREEL">
+      </button>
+
+      <button class="nav-btn active" data-view="studio" title="Studio">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <path d="M9 12h6M12 9v6"></path>
+        </svg>
+        <span class="nav-label">Studio</span>
+      </button>
+
+      <button class="nav-btn" data-view="models" title="Models">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+          <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path>
+        </svg>
+        <span class="nav-label">Models</span>
+      </button>
+
+      <button class="nav-btn" data-view="gallery" title="Gallery">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <circle cx="8.5" cy="10" r="1.5"></circle>
+          <path d="M21 16l-5-5-6 6-3-3-4 4"></path>
+        </svg>
+        <span class="nav-label">Gallery</span>
+      </button>
+
+      <button class="nav-btn" data-view="settings" title="Hardware & Settings">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span class="nav-label">Settings</span>
+      </button>
+
+      <div class="rail-spacer"></div>
+
+      <button class="nav-btn" id="unloadBtn" title="Release VRAM">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v10M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+        </svg>
+        <span class="nav-label">Release VRAM</span>
+      </button>
+
+      <button class="nav-btn" id="themeToggle" title="Toggle Dark / Light theme">
+        <svg class="icon" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <span class="nav-label" id="themeLabel">Light Mode</span>
+      </button>
+
+      <button class="nav-btn" id="helpBtn" title="Help & Guide">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <path d="M12 17h.01"></path>
+        </svg>
+        <span class="nav-label">Help</span>
+      </button>
+
+      <button class="nav-btn" id="infoBtn" title="About GHostREEL">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4"></path>
+          <path d="M12 8h.01"></path>
+        </svg>
+        <span class="nav-label">Info</span>
+      </button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title" id="topbarTitle">Studio</div>
+        <div class="topbar-meta">
+          <span id="gpuMeta">Detecting GPU...</span>
+          <span class="badge" id="backendBadge">vulkan</span>
+        </div>
+      </header>
+
+      <!-- STUDIO VIEW -->
+      <section class="view active" id="view-studio">
+        <div class="toast hidden" id="toastBanner">
+          <span id="toastText"></span>
+          <button class="icon-btn" id="toastClose" title="Dismiss">&times;</button>
+        </div>
+
+        <div class="studio-grid">
+          <div class="card">
+            <div>
+              <label class="field-label" for="modelSelect">Model</label>
+              <select id="modelSelect"></select>
+              <div class="badge-row" id="modelBadges"></div>
+            </div>
+
+            <div id="missingBanner" class="toast hidden">
+              <span id="missingText">Model not downloaded yet.</span>
+              <button class="btn btn-primary" id="quickDownloadBtn">Download</button>
+            </div>
+
+            <div>
+              <label class="field-label" for="promptInput">Prompt</label>
+              <textarea id="promptInput" placeholder="Describe the image or video you want to create..."></textarea>
+            </div>
+
+            <div>
+              <label class="field-label">Reference Image (optional)</label>
+              <div class="dropzone" id="dropzone">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 16V4M7 9l5-5 5 5"></path>
+                  <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path>
+                </svg>
+                <span id="dropzoneText">Drop an image here or click to browse</span>
+                <img id="refPreview" class="dropzone-preview hidden" alt="Reference preview">
+              </div>
+              <input type="file" id="refFileInput" accept="image/*" class="hidden">
+            </div>
+
+            <details class="advanced">
+              <summary>Advanced Options</summary>
+              <div class="adv-grid">
+                <div>
+                  <label class="field-label" for="widthInput">Width</label>
+                  <input type="number" id="widthInput" step="16" min="64" max="4096">
+                </div>
+                <div>
+                  <label class="field-label" for="heightInput">Height</label>
+                  <input type="number" id="heightInput" step="16" min="64" max="4096">
+                </div>
+                <div>
+                  <label class="field-label" for="stepsInput">Steps</label>
+                  <input type="number" id="stepsInput" min="1" max="200">
+                </div>
+                <div>
+                  <label class="field-label" for="cfgInput">CFG</label>
+                  <input type="number" id="cfgInput" step="0.5" min="0" max="30">
+                </div>
+                <div id="framesWrap" class="hidden">
+                  <label class="field-label" for="framesInput" id="framesLabel">Frames <span id="framesDuration" style="text-transform:none;font-weight:500;"></span></label>
+                  <input type="number" id="framesInput" min="1" max="513" step="4">
+                </div>
+                <div>
+                  <label class="field-label" for="seedInput">Seed (-1 random)</label>
+                  <input type="number" id="seedInput" value="-1">
+                </div>
+              </div>
+              <div style="margin-top: 10px;">
+                <label class="field-label" for="negPromptInput">Negative Prompt</label>
+                <input type="text" id="negPromptInput" placeholder="Optional...">
+              </div>
+            </details>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="generateBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Generate
+              </button>
+              <button class="btn hidden" id="cancelBtn">Cancel</button>
+            </div>
+
+            <div class="progress-wrap hidden" id="jobProgressWrap">
+              <div class="progress-bar"><div class="progress-fill" id="jobProgressFill"></div></div>
+              <div class="progress-text">
+                <span id="jobProgressStage">Preparing...</span>
+                <span id="jobProgressPct">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage" id="previewStage">
+            <div class="stage-empty" id="stageEmpty">
+              <img class="stage-mascot" id="stageMascot" src="/assets/ghost_reel_white.png" alt="GHostREEL mascot">
+              <div style="font-weight: 600; color: var(--text);">Ready to render locally</div>
+              <div style="font-size: 12px;">Pick a model, enter a prompt, and hit Generate. Everything runs on your GPU.</div>
+            </div>
+            <img id="outputImage" class="stage-media hidden" alt="Generated output">
+            <video id="outputVideo" class="stage-media hidden" controls autoplay loop muted playsinline></video>
+            <div id="outputMeta" class="badge-row hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODELS VIEW -->
+      <section class="view" id="view-models">
+        <div class="card hidden" id="dlCard">
+          <div class="progress-text">
+            <span id="dlTitle">Downloading...</span>
+            <span id="dlPct">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="dlFill"></div></div>
+          <div class="btn-row">
+            <button class="btn" id="dlCancelBtn">Cancel Download</button>
+          </div>
+        </div>
+        <div class="list-grid" id="modelsGrid"></div>
+      </section>
+
+      <!-- GALLERY VIEW -->
+      <section class="view" id="view-gallery">
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
+      <!-- HARDWARE & SETTINGS VIEW -->
+      <section class="view" id="view-settings">
+        <div class="card">
+          <div style="font-weight: 600;">Detected Hardware</div>
+          <div class="kv-grid" id="hwGrid"></div>
+        </div>
+
+        <div class="card">
+          <div style="font-weight: 600;">Engine & Storage</div>
+          <div class="kv-grid">
+            <label class="kv-key" for="mediaRootInput">Model Storage Folder</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="mediaRootInput">
+              <button class="btn" id="saveMediaRootBtn">Save</button>
+            </div>
+
+            <label class="kv-key" for="outputDirInput">Output Folder</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="outputDirInput" title="Active folder where generated images and videos are saved">
+              <button class="btn" id="pickOutputDirBtn" style="white-space:nowrap;">Change Folder</button>
+              <button class="btn" id="openOutputDirBtn" style="white-space:nowrap;">Open Folder</button>
+            </div>
+
+            <label class="kv-key" for="backendSelect">Engine Backend</label>
+            <div style="display:flex; gap:8px;">
+              <select id="backendSelect">
+                <option value="vulkan">Vulkan (Default Universal)</option>
+                <option value="cuda12">CUDA 12.8 (NVIDIA Optional Pack)</option>
+                <option value="rocm10">ROCm 10.1 (AMD RDNA 3/4 Optional Pack)</option>
+                <option value="cpu">CPU Fallback</option>
+              </select>
+              <button class="btn" id="installBackendBtn">Install / Switch</button>
+            </div>
+
+            <label class="kv-key" for="idleTimeoutInput">Idle Auto-Unload (sec)</label>
+            <div style="display:flex; gap:8px;">
+              <input type="number" id="idleTimeoutInput" min="0" max="86400" step="30">
+              <button class="btn" id="saveIdleBtn">Save</button>
+            </div>
+          </div>
+          <div class="progress-wrap hidden" id="engProgressWrap">
+            <div class="progress-bar"><div class="progress-fill" id="engProgressFill"></div></div>
+            <div class="progress-text">
+              <span id="engProgressText">Installing engine...</span>
+              <span id="engProgressPct">0%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="lightbox hidden" id="lightbox">
+    <img id="lightboxImg" class="hidden" alt="Preview">
+    <video id="lightboxVid" class="hidden" controls autoplay loop muted playsinline></video>
+  </div>
+
+  <div class="modal-backdrop hidden" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-card">
+      <button type="button" class="icon-btn modal-close" id="infoModalClose" title="Close">&times;</button>
+      <div class="modal-head">
+        <img class="modal-banner" src="/assets/app_title_banner.png" alt="GHostREEL">
+        <div id="infoModalTitle" class="modal-tagline">GPU HOST to RENDER EVERYTHING EXPLICITLY LOCALLY</div>
+      </div>
+
+      <div class="kv-grid" style="grid-template-columns: 118px 1fr;">
+        <div class="kv-key">Version</div>
+        <div class="kv-val" id="infoVersion">v0.1.0</div>
+        <div class="kv-key">Engine</div>
+        <div class="kv-val" id="infoBackend">sd-server · vulkan</div>
+        <div class="kv-key">License</div>
+        <div class="kv-val" id="infoLicense" style="font-weight:400;color:var(--text-soft);">MIT License · Powered by stable-diffusion.cpp (MIT) and LGPL FFmpeg (no GPL encoders).</div>
+      </div>
+
+      <div class="modal-links">
+        <div class="modal-link-row">
+          <span class="modal-link-label">GitHub Repository</span>
+          <button type="button" class="link-btn" data-external="https://github.com/realkellyspear/GHostREEL">https://github.com/realkellyspear/GHostREEL</button>
+        </div>
+        <div class="modal-link-row">
+          <span class="modal-link-label">Publisher Website</span>
+          <button type="button" class="link-btn" data-external="https://www.wildemindpress.com">https://www.wildemindpress.com</button>
+        </div>
+        <div class="modal-link-row">
+          <span class="modal-link-label">Contact</span>
+          <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+            <button type="button" class="link-btn" data-external="mailto:info@wildemindpress.com">info@wildemindpress.com</button>
+            <button type="button" class="icon-btn" id="copyEmailBtn" title="Copy email address" style="font-size:11px;padding:3px 8px;">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="icon-btn modal-close" id="helpModalClose" title="Close">&times;</button>
+      <div class="modal-head" style="align-items:flex-start;text-align:left;padding-right:36px;">
+        <div id="helpModalTitle" style="font-size:16px;font-weight:700;">Quick Guide</div>
+        <div style="font-size:12px;color:var(--muted);">Straightforward notes for generating images and videos locally.</div>
+      </div>
+
+      <div class="help-section">
+        <div class="help-heading">The Basics</div>
+        <div class="help-list">
+          <div class="help-item">
+            <span class="help-term">Models &amp; Offline Downloads</span>
+            <span class="help-desc">Pick a ready model in Studio, or open Models to download bundles. Downloads are verified and run completely offline once saved.</span>
+          </div>
+          <div class="help-item">
+            <span class="help-term">Prompt &amp; Reference Image</span>
+            <span class="help-desc">Describe what you want to generate in the Prompt box. For supported models (like image-to-video), drop or pick an optional starting image.</span>
+          </div>
+          <div class="help-item">
+            <span class="help-term">Gallery &amp; Output Folder</span>
+            <span class="help-desc">Completed renders appear on the Studio stage and save automatically to your active Output Folder (change or open it anytime in Settings).</span>
+          </div>
+          <div class="help-item">
+            <span class="help-term">Release VRAM</span>
+            <span class="help-desc">Use the power button in the left rail to unload the engine and free 100% of GPU memory for other apps.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-section">
+        <div class="help-heading">Advanced Options</div>
+        <div class="help-list">
+          <div class="help-item">
+            <span class="help-term">Width &amp; Height</span>
+            <span class="help-desc">Output pixel dimensions (stepped in multiples of 16). Larger sizes increase detail and VRAM/render time.</span>
+          </div>
+          <div class="help-item">
+            <span class="help-term">Steps</span>
+            <span class="help-desc">How many denoising passes run per render. Turbo models need ~8 steps; Wan 2.2 TI2V-5B defaults to 25 for a balanced speed/quality tradeoff.</span>
+          </div>
+          <div class="help-item">
+            <span class="help-term">CFG</span>
+            <span class="help-desc">Prompt adherence strength (Guidance Scale). Keep turbo models near 1.0; higher values push the output closer to your prompt text.</span>
+          </div>
+          <div class="help-item">
+            <span class="help-term">Frames &amp; Clip Duration</span>
+            <span class="help-desc">Video length in frames (shown with an estimated duration in seconds @ the model's FPS). Fewer frames render much faster.</span>
+          </div>
+          <div class="help-item">
+            <span class="help-term">Seed (-1 random)</span>
+            <span class="help-desc">Use -1 for a fresh random variation every render. Click the Seed badge below a completed render to copy it back in and reproduce that exact look.</span>
+          </div>
+          <div class="help-item">
+            <span class="help-term">Negative Prompt</span>
+            <span class="help-desc">Optional list of concepts or artifacts you want the model to steer away from during generation.</span>
+          </div>
+          <div class="help-item">
+            <span class="help-term">Automatic CHECK FIT / Rungs</span>
+            <span class="help-desc">GHostREEL automatically picks the fastest memory strategy for your GPU (R0 = full GPU fast path) and steps down safely to higher rungs if VRAM runs tight.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEME_ICON_SUN = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>';
+    const THEME_ICON_MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+    const state = {
+      theme: "dark",
+      bundles: [],
+      hardware: null,
+      settings: null,
+      refImageB64: null,
+      eventSource: null,
+      activeJobId: null,
+      isSubmitting: false,
+      fallbackTimer: null,
+      fallbackFailures: 0,
+      lastRenderedJobId: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return "0 GB";
+      return (bytes / (1024 ** 3)).toFixed(2) + " GB";
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      const logo = state.theme === "light" ? "/assets/ghost_reel_black.png" : "/assets/ghost_reel_white.png";
+      $("railLogo").src = logo;
+      $("stageMascot").src = logo;
+      const iconEl = $("themeIcon");
+      if (state.theme === "light") {
+        iconEl.innerHTML = THEME_ICON_MOON;
+        iconEl.dataset.icon = "moon";
+        $("themeLabel").textContent = "Dark Mode";
+      } else {
+        iconEl.innerHTML = THEME_ICON_SUN;
+        iconEl.dataset.icon = "sun";
+        $("themeLabel").textContent = "Light Mode";
+      }
+    }
+
+    function showToast(msg) {
+      $("toastText").textContent = msg;
+      $("toastBanner").classList.remove("hidden");
+    }
+
+    function hideToast() {
+      $("toastBanner").classList.add("hidden");
+    }
+
+    function switchView(view) {
+      const titles = { studio: "Studio", models: "Models", gallery: "Gallery", settings: "Hardware & Settings" };
+      document.querySelectorAll(".nav-btn[data-view]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === view);
+      });
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      $("view-" + view).classList.add("active");
+      $("topbarTitle").textContent = titles[view] || "GHostREEL";
+      if (view === "gallery") loadGallery();
+      if (view === "models") loadCatalog();
+      if (view === "settings") loadHardware();
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, opts);
+      if (!res.ok) {
+        let msg = "HTTP " + res.status;
+        try {
+          const data = await res.json();
+          msg = data.detail || data.error || msg;
+        } catch (_) {}
+        throw new Error(msg);
+      }
+      return res.json();
+    }
+
+    function renderSelectedBundle() {
+      const id = $("modelSelect").value;
+      const b = state.bundles.find((x) => x.id === id);
+      if (!b) return;
+
+      const badges = $("modelBadges");
+      badges.innerHTML = "";
+      const addBadge = (text, outline = false) => {
+        const el = document.createElement("span");
+        el.className = "badge" + (outline ? " badge-outline" : "");
+        el.textContent = text;
+        badges.appendChild(el);
+      };
+      addBadge(b.modality === "video" ? "Video" : "Image");
+      addBadge(b.license_badge || "License");
+      addBadge(b.installed ? "Ready" : formatBytes(b.missing_bytes), b.installed);
+      addBadge("Fit: " + b.fit_status.replaceAll("_", " ") + " (R" + b.recommended_rung + ")");
+
+      const missing = $("missingBanner");
+      if (b.installed) {
+        missing.classList.add("hidden");
+        $("generateBtn").disabled = Boolean(state.activeJobId || state.isSubmitting);
+      } else {
+        $("missingText").textContent = "Download required (" + formatBytes(b.missing_bytes) + ").";
+        missing.classList.remove("hidden");
+        $("generateBtn").disabled = true;
+      }
+
+      const d = b.defaults || {};
+      $("widthInput").value = d.width || 1024;
+      $("heightInput").value = d.height || 1024;
+      $("stepsInput").value = d.steps || 8;
+      $("cfgInput").value = d.cfg_scale ?? 1.0;
+      $("framesWrap").classList.toggle("hidden", b.modality !== "video");
+      if (b.modality === "video") {
+        $("framesInput").value = d.video_frames || 81;
+        updateFramesDurationLabel();
+      }
+    }
+
+    function updateFramesDurationLabel() {
+      const id = $("modelSelect").value;
+      const b = state.bundles.find((x) => x.id === id);
+      const durEl = $("framesDuration");
+      if (!durEl || !b || b.modality !== "video") {
+        if (durEl) durEl.textContent = "";
+        return;
+      }
+      const d = b.defaults || {};
+      const fps = Math.max(1, Number(d.fps) || 24);
+      const frames = Math.max(1, Number($("framesInput").value) || Number(d.video_frames) || 81);
+      const sec = (frames / fps).toFixed(1);
+      durEl.textContent = `(~${sec}s @ ${fps}fps)`;
+    }
+
+    async function loadCatalog() {
+      const data = await api("/api/catalog");
+      state.bundles = data.bundles || [];
+      $("backendBadge").textContent = data.active_backend || "vulkan";
+
+      const prev = $("modelSelect").value;
+      $("modelSelect").innerHTML = "";
+      for (const b of state.bundles) {
+        const opt = document.createElement("option");
+        opt.value = b.id;
+        opt.textContent = b.display_name + (b.installed ? " [Ready]" : "");
+        $("modelSelect").appendChild(opt);
+      }
+      if (prev && state.bundles.some((b) => b.id === prev)) {
+        $("modelSelect").value = prev;
+      } else {
+        const firstInstalled = state.bundles.find((b) => b.installed);
+        if (firstInstalled) $("modelSelect").value = firstInstalled.id;
+      }
+      renderSelectedBundle();
+
+      const grid = $("modelsGrid");
+      grid.innerHTML = "";
+      for (const b of state.bundles) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div style="font-weight:600;">${b.display_name}</div>
+          <div class="badge-row">
+            <span class="badge">${b.modality === "video" ? "Video" : "Image"}</span>
+            <span class="badge">${b.license_badge}</span>
+            <span class="badge">R${b.recommended_rung} · ${b.fit_status.replaceAll("_", " ")}</span>
+            <span class="badge ${b.installed ? "badge-outline" : ""}">${b.installed ? "Installed" : formatBytes(b.missing_bytes)}</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);">Total bundle: ${formatBytes(b.total_bytes)} · Peak VRAM: ${b.peak_seq_gib} GiB</div>
+          <div class="btn-row">
+            <button class="btn ${b.installed ? "" : "btn-primary"}" data-dl="${b.id}" ${b.installed ? "disabled" : ""}>${b.installed ? "Installed" : "Download Bundle"}</button>
+            <button class="btn" data-use="${b.id}">Select</button>
+          </div>
+        `;
+        card.querySelector("[data-dl]").addEventListener("click", () => startDownload(b.id));
+        card.querySelector("[data-use]").addEventListener("click", () => {
+          $("modelSelect").value = b.id;
+          renderSelectedBundle();
+          switchView("studio");
+        });
+        grid.appendChild(card);
+      }
+    }
+
+    async function loadHardware() {
+      const hw = await api("/api/hardware");
+      state.hardware = hw;
+      const g = hw.primary_gpu;
+      $("gpuMeta").textContent = g ? `${g.name} · ${g.usable_vram_gib} GiB usable` : "CPU Only";
+      $("backendBadge").textContent = hw.profile?.active_backend || "vulkan";
+      $("mediaRootInput").value = hw.media_root || "";
+      if (hw.output_dir) $("outputDirInput").value = hw.output_dir;
+
+      const rows = [
+        ["GPU", g ? `${g.name} (${g.sm_arch || g.vendor})` : "None"],
+        ["Driver", g?.driver_version || "N/A"],
+        ["Dedicated VRAM", g ? `${g.dedicated_vram_gib} GiB (${g.free_vram_gib ?? "?"} GiB free)` : "N/A"],
+        ["Usable Ceiling", g ? `${g.usable_vram_gib} GiB` : "0 GiB"],
+        ["System RAM", `${hw.ram?.total_gib ?? 0} GiB total (${hw.ram?.avail_gib ?? 0} GiB free)`],
+        ["Vulkan", hw.vulkan_available ? (g?.vulkan?.api_version || "Available") : "Unavailable"],
+        ["Pinned Engine", hw.pinned_tag || "unknown"],
+        ["Model Folder", `${hw.media_root} (${hw.media_root_free_gib} GiB free)`],
+      ];
+      $("hwGrid").innerHTML = rows
+        .map(([k, v]) => `<div class="kv-key">${k}</div><div class="kv-val">${v}</div>`)
+        .join("");
+    }
+
+    async function loadSettings() {
+      const s = await api("/api/settings");
+      state.settings = s;
+      applyTheme(s.theme);
+      $("backendSelect").value = s.active_backend || "vulkan";
+      $("idleTimeoutInput").value = s.idle_timeout_sec ?? 300;
+      $("mediaRootInput").value = s.media_root || "";
+      $("outputDirInput").value = s.output_dir || "";
+    }
+
+    async function loadGallery() {
+      const data = await api("/api/gallery");
+      const grid = $("galleryGrid");
+      grid.innerHTML = "";
+      if (!data.items || data.items.length === 0) {
+        grid.innerHTML = `<div style="color:var(--muted);font-size:13px;">No renders yet. Generate something in Studio.</div>`;
+        return;
+      }
+      for (const item of data.items) {
+        const card = document.createElement("div");
+        card.className = "gallery-card";
+        const mediaTag = item.kind === "video"
+          ? `<video class="gallery-thumb" src="${item.url}" muted loop playsinline></video>`
+          : `<img class="gallery-thumb" src="${item.url}" alt="${item.filename}">`;
+        card.innerHTML = `
+          ${mediaTag}
+          <div class="gallery-foot">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.filename}</span>
+            <div class="gallery-actions">
+              <a class="icon-btn" href="${item.url}" download="${item.filename}" title="Download">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+              </a>
+              <button class="icon-btn" data-del="${item.filename}" title="Delete">&times;</button>
+            </div>
+          </div>
+        `;
+        card.querySelector(".gallery-thumb").addEventListener("click", () => openLightbox(item));
+        card.querySelector("[data-del]").addEventListener("click", async () => {
+          await api("/api/gallery/" + encodeURIComponent(item.filename), { method: "DELETE" });
+          loadGallery();
+        });
+        grid.appendChild(card);
+      }
+    }
+
+    function openLightbox(item) {
+      $("lightboxImg").classList.add("hidden");
+      $("lightboxVid").classList.add("hidden");
+      if (item.kind === "video") {
+        $("lightboxVid").src = item.url;
+        $("lightboxVid").classList.remove("hidden");
+      } else {
+        $("lightboxImg").src = item.url;
+        $("lightboxImg").classList.remove("hidden");
+      }
+      $("lightbox").classList.remove("hidden");
+    }
+
+    async function startDownload(bundleId) {
+      try {
+        await api("/api/bundles/" + encodeURIComponent(bundleId) + "/download", { method: "POST" });
+        $("dlCard").classList.remove("hidden");
+        switchView("models");
+        pollDownload();
+      } catch (err) {
+        showToast("Download error: " + err.message);
+      }
+    }
+
+    async function pollDownload() {
+      const s = await api("/api/bundles/download/status");
+      if (s.running) {
+        $("dlCard").classList.remove("hidden");
+        $("dlTitle").textContent = `Downloading ${s.artifact_id || s.bundle_id}...`;
+        $("dlPct").textContent = `${s.progress_pct || 0}%`;
+        $("dlFill").style.width = `${s.progress_pct || 0}%`;
+        setTimeout(pollDownload, 500);
+      } else {
+        $("dlCard").classList.add("hidden");
+        if (s.status === "completed") {
+          showToast("Bundle download complete and verified.");
+          loadCatalog();
+        } else if (s.status === "error") {
+          showToast("Download failed: " + (s.error || "Unknown error"));
+        }
+      }
+    }
+
+    function isSelectedBundleInstalled() {
+      const id = $("modelSelect").value;
+      const b = state.bundles.find((x) => x.id === id);
+      return Boolean(b && b.installed);
+    }
+
+    function stopJobStreams() {
+      if (state.eventSource) {
+        state.eventSource.close();
+        state.eventSource = null;
+      }
+      if (state.fallbackTimer) {
+        clearTimeout(state.fallbackTimer);
+        state.fallbackTimer = null;
+      }
+    }
+
+    function resetJobState() {
+      stopJobStreams();
+      state.activeJobId = null;
+      state.isSubmitting = false;
+      state.fallbackFailures = 0;
+      $("jobProgressWrap").classList.add("hidden");
+      $("cancelBtn").classList.add("hidden");
+      $("generateBtn").disabled = !isSelectedBundleInstalled();
+    }
+
+    function renderJobResult(result, jobId) {
+      $("stageEmpty").classList.add("hidden");
+      $("outputImage").classList.add("hidden");
+      $("outputVideo").classList.add("hidden");
+      const cacheBustUrl = result.url + "?t=" + Date.now();
+      if (result.modality === "video") {
+        $("outputVideo").src = cacheBustUrl;
+        $("outputVideo").classList.remove("hidden");
+      } else {
+        $("outputImage").src = cacheBustUrl;
+        $("outputImage").classList.remove("hidden");
+      }
+      const hasSeed = result.seed !== undefined && result.seed !== null && Number(result.seed) >= 0;
+      const seedBadge = hasSeed
+        ? `<button type="button" class="badge" id="outputSeedBadge" title="Click to reuse this seed" style="cursor:pointer;font-family:inherit;">Seed ${result.seed}</button>`
+        : "";
+      $("outputMeta").innerHTML = `
+        <span class="badge">${result.width}&times;${result.height}</span>
+        <span class="badge">${result.elapsed_sec}s</span>
+        ${seedBadge}
+        <span class="badge">Rung ${result.rung_used}</span>
+      `;
+      if (hasSeed) {
+        const seedBtn = $("outputSeedBadge");
+        if (seedBtn) {
+          seedBtn.addEventListener("click", () => {
+            $("seedInput").value = String(result.seed);
+            showToast(`Seed ${result.seed} copied to Advanced settings.`);
+          });
+        }
+      }
+      $("outputMeta").classList.remove("hidden");
+      state.lastRenderedJobId = jobId || result.job_id || null;
+    }
+
+    function applyJobSnapshot(snap) {
+      if (!snap || typeof snap !== "object") return;
+      if (state.activeJobId && snap.job_id && snap.job_id !== state.activeJobId) return;
+
+      const active = ["starting", "queued", "running", "generating", "finalizing"].includes(snap.status);
+      if (active) {
+        $("jobProgressWrap").classList.remove("hidden");
+        $("cancelBtn").classList.remove("hidden");
+        $("generateBtn").disabled = true;
+        const stepPart = snap.total_steps ? ` (${snap.step}/${snap.total_steps})` : "";
+        $("jobProgressStage").textContent = `${snap.stage || snap.status}${stepPart} · Rung ${snap.rung ?? 0}`;
+        $("jobProgressPct").textContent = `${snap.progress_pct || 0}%`;
+        $("jobProgressFill").style.width = `${snap.progress_pct || 0}%`;
+      }
+
+      if (snap.toast?.message) {
+        showToast(snap.toast.message);
+      }
+
+      if (snap.status === "completed") {
+        if (snap.result) {
+          renderJobResult(snap.result, snap.job_id);
+          resetJobState();
+        } else if (snap.job_id || state.activeJobId) {
+          pollJobFallback(snap.job_id || state.activeJobId);
+        } else {
+          resetJobState();
+        }
+      } else if (snap.status === "failed") {
+        resetJobState();
+        showToast("Generation failed: " + (snap.error || "Unknown error"));
+      } else if (snap.status === "cancelled") {
+        resetJobState();
+        showToast("Generation cancelled.");
+      } else if (snap.status === "idle") {
+        resetJobState();
+      }
+    }
+
+    async function pollJobFallback(jobId) {
+      if (!jobId) {
+        resetJobState();
+        return;
+      }
+      if (state.fallbackTimer) {
+        clearTimeout(state.fallbackTimer);
+        state.fallbackTimer = null;
+      }
+      try {
+        let res = await fetch("/api/jobs/" + encodeURIComponent(jobId));
+        if (res.status === 404) {
+          res = await fetch("/api/jobs/current");
+        }
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const snap = await res.json();
+        state.fallbackFailures = 0;
+        applyJobSnapshot(snap);
+        const stillWaiting =
+          ["starting", "queued", "running", "generating", "finalizing"].includes(snap.status) ||
+          (snap.status === "completed" && !snap.result);
+        if (stillWaiting && state.activeJobId === jobId) {
+          state.fallbackTimer = setTimeout(() => pollJobFallback(jobId), 500);
+        }
+      } catch (err) {
+        state.fallbackFailures += 1;
+        if (state.fallbackFailures < 6 && state.activeJobId === jobId) {
+          state.fallbackTimer = setTimeout(() => pollJobFallback(jobId), 750);
+        } else {
+          resetJobState();
+          showToast("Lost connection to job status: " + err.message);
+        }
+      }
+    }
+
+    function listenJobEvents(jobId) {
+      stopJobStreams();
+      const query = jobId ? "?job_id=" + encodeURIComponent(jobId) : "";
+      const es = new EventSource("/api/jobs/events" + query);
+      state.eventSource = es;
+      es.onmessage = (ev) => {
+        try {
+          const snap = JSON.parse(ev.data);
+          applyJobSnapshot(snap);
+        } catch (_) {}
+      };
+      es.onerror = () => {
+        if (state.eventSource === es) {
+          es.close();
+          state.eventSource = null;
+        }
+        if (state.activeJobId && (!jobId || state.activeJobId === jobId)) {
+          pollJobFallback(state.activeJobId);
+        }
+      };
+    }
+
+    async function startGenerate() {
+      if (state.isSubmitting || state.activeJobId) return;
+      const prompt = $("promptInput").value.trim();
+      if (!prompt) {
+        showToast("Enter a prompt first.");
+        return;
+      }
+      const bundleId = $("modelSelect").value;
+      const b = state.bundles.find((x) => x.id === bundleId);
+      const rawSeed = $("seedInput").value.trim();
+      const parsedSeed = rawSeed === "" || Number.isNaN(Number(rawSeed)) ? -1 : Math.trunc(Number(rawSeed));
+      const body = {
+        bundle_id: bundleId,
+        prompt,
+        negative_prompt: $("negPromptInput").value.trim(),
+        width: Number($("widthInput").value) || undefined,
+        height: Number($("heightInput").value) || undefined,
+        steps: Number($("stepsInput").value) || undefined,
+        cfg_scale: $("cfgInput").value === "" ? undefined : Number($("cfgInput").value),
+        seed: parsedSeed,
+        video_frames: b?.modality === "video" ? Number($("framesInput").value) || undefined : undefined,
+        init_image_b64: state.refImageB64 || undefined,
+      };
+      hideToast();
+      state.isSubmitting = true;
+      $("generateBtn").disabled = true;
+      try {
+        const started = await api("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        state.activeJobId = started.job_id;
+        state.isSubmitting = false;
+        applyJobSnapshot({ job_id: started.job_id, status: "starting", stage: "preparing", rung: 0, progress_pct: 0 });
+        listenJobEvents(started.job_id);
+      } catch (err) {
+        resetJobState();
+        showToast("Could not start generation: " + err.message);
+      }
+    }
+
+    function wireRefImage(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.refImageB64 = reader.result;
+        $("refPreview").src = reader.result;
+        $("refPreview").classList.remove("hidden");
+        $("dropzoneText").textContent = file.name + " (click to replace)";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Event bindings
+    $("railToggle").addEventListener("click", () => $("rail").classList.toggle("expanded"));
+    document.querySelectorAll(".nav-btn[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+    $("themeToggle").addEventListener("click", async () => {
+      const next = state.theme === "dark" ? "light" : "dark";
+      applyTheme(next);
+      await api("/api/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ theme: next }),
+      });
+    });
+    $("unloadBtn").addEventListener("click", async () => {
+      await api("/v1/unload", { method: "POST" });
+      showToast("GPU VRAM released.");
+    });
+    $("toastClose").addEventListener("click", hideToast);
+    $("modelSelect").addEventListener("change", renderSelectedBundle);
+    $("framesInput").addEventListener("input", updateFramesDurationLabel);
+    $("framesInput").addEventListener("change", updateFramesDurationLabel);
+    $("quickDownloadBtn").addEventListener("click", () => startDownload($("modelSelect").value));
+    $("dlCancelBtn").addEventListener("click", () => api("/api/bundles/download/cancel", { method: "POST" }));
+    $("generateBtn").addEventListener("click", startGenerate);
+    $("cancelBtn").addEventListener("click", () => api("/api/jobs/cancel", { method: "POST" }));
+    $("lightbox").addEventListener("click", () => $("lightbox").classList.add("hidden"));
+
+    async function openExternalLink(url) {
+      if (!url) return;
+      try {
+        if (window.pywebview?.api?.open_external) {
+          await window.pywebview.api.open_external(url);
+        } else {
+          await api("/api/open-external", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url }),
+          });
+        }
+      } catch (err) {
+        showToast("Could not open link: " + err.message);
+      }
+    }
+
+    async function loadInfo() {
+      try {
+        const info = await api("/api/info");
+        if (info.tagline) $("infoModalTitle").textContent = info.tagline;
+        $("infoVersion").textContent = "v" + (info.version || "0.1.0");
+        $("infoBackend").textContent = `${info.engine || "sd-server"} · ${info.active_backend || "vulkan"}`;
+        if (info.license_summary) $("infoLicense").textContent = info.license_summary;
+      } catch (_) {}
+    }
+
+    function openInfoModal() {
+      loadInfo();
+      $("infoModal").classList.remove("hidden");
+    }
+
+    function closeInfoModal() {
+      $("infoModal").classList.add("hidden");
+    }
+
+    function openHelpModal() {
+      $("helpModal").classList.remove("hidden");
+    }
+
+    function closeHelpModal() {
+      $("helpModal").classList.add("hidden");
+    }
+
+    $("helpBtn").addEventListener("click", openHelpModal);
+    $("helpModalClose").addEventListener("click", closeHelpModal);
+    $("helpModal").addEventListener("click", (e) => {
+      if (e.target === $("helpModal")) closeHelpModal();
+    });
+    $("infoBtn").addEventListener("click", openInfoModal);
+    $("infoModalClose").addEventListener("click", closeInfoModal);
+    $("infoModal").addEventListener("click", (e) => {
+      if (e.target === $("infoModal")) closeInfoModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeHelpModal();
+        closeInfoModal();
+        $("lightbox").classList.add("hidden");
+      }
+    });
+    document.querySelectorAll("[data-external]").forEach((btn) => {
+      btn.addEventListener("click", () => openExternalLink(btn.dataset.external));
+    });
+    $("copyEmailBtn").addEventListener("click", async () => {
+      const email = "info@wildemindpress.com";
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = email;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        const btn = $("copyEmailBtn");
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+      } catch (err) {
+        showToast("Could not copy email: " + err.message);
+      }
+    });
+
+    $("dropzone").addEventListener("click", () => $("refFileInput").click());
+    $("refFileInput").addEventListener("change", (e) => wireRefImage(e.target.files[0]));
+    $("dropzone").addEventListener("dragover", (e) => { e.preventDefault(); $("dropzone").classList.add("dragover"); });
+    $("dropzone").addEventListener("dragleave", () => $("dropzone").classList.remove("dragover"));
+    $("dropzone").addEventListener("drop", (e) => {
+      e.preventDefault();
+      $("dropzone").classList.remove("dragover");
+      wireRefImage(e.dataTransfer.files[0]);
+    });
+
+    $("saveMediaRootBtn").addEventListener("click", async () => {
+      await api("/api/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ media_root: $("mediaRootInput").value.trim() }),
+      });
+      showToast("Model storage folder updated.");
+      loadHardware();
+      loadCatalog();
+    });
+    async function saveTypedOutputDir() {
+      const nextDir = $("outputDirInput").value.trim();
+      if (!nextDir) return;
+      try {
+        const res = await api("/api/settings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ output_dir: nextDir }),
+        });
+        $("outputDirInput").value = res.output_dir || nextDir;
+        showToast("Output folder updated: " + (res.output_dir || nextDir));
+        loadGallery();
+      } catch (err) {
+        showToast("Could not update output folder: " + err.message);
+      }
+    }
+    $("outputDirInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") saveTypedOutputDir();
+    });
+    $("pickOutputDirBtn").addEventListener("click", async () => {
+      try {
+        const res = window.pywebview?.api?.pick_output_folder
+          ? await window.pywebview.api.pick_output_folder()
+          : await api("/api/output-dir/pick", { method: "POST" });
+        if (res && res.selected) {
+          $("outputDirInput").value = res.output_dir || "";
+          showToast("Output folder updated: " + (res.output_dir || ""));
+          await loadSettings();
+          await loadGallery();
+        } else if (res && res.headless) {
+          await saveTypedOutputDir();
+        }
+      } catch (err) {
+        showToast("Could not change output folder: " + err.message);
+      }
+    });
+    $("openOutputDirBtn").addEventListener("click", async () => {
+      try {
+        await api("/api/output-dir/open", { method: "POST" });
+      } catch (err) {
+        showToast("Could not open output folder: " + err.message);
+      }
+    });
+    $("saveIdleBtn").addEventListener("click", async () => {
+      await api("/api/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idle_timeout_sec: Number($("idleTimeoutInput").value) || 0 }),
+      });
+      showToast("Idle auto-unload timeout saved.");
+    });
+    $("installBackendBtn").addEventListener("click", async () => {
+      const backend = $("backendSelect").value;
+      try {
+        await api("/api/engine/install", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ backend }),
+        });
+        $("engProgressWrap").classList.remove("hidden");
+        const pollEng = async () => {
+          const es = await api("/api/engine/status");
+          if (es.running) {
+            $("engProgressText").textContent = `Installing ${es.filename || backend}...`;
+            $("engProgressPct").textContent = `${es.progress_pct || 0}%`;
+            $("engProgressFill").style.width = `${es.progress_pct || 0}%`;
+            setTimeout(pollEng, 600);
+          } else {
+            $("engProgressWrap").classList.add("hidden");
+            if (es.status === "completed") {
+              await api("/api/settings", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ active_backend: backend }),
+              });
+              showToast(`Switched engine backend to ${backend}.`);
+              loadHardware();
+              loadCatalog();
+            } else if (es.status === "error") {
+              showToast("Engine install failed: " + (es.error || "Unknown error"));
+            }
+          }
+        };
+        pollEng();
+      } catch (err) {
+        showToast("Engine error: " + err.message);
+      }
+    });
+
+    (async () => {
+      await loadSettings();
+      await loadHardware();
+      await loadCatalog();
+    })();
+  </script>
+</body>
+</html>

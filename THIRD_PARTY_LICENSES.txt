@@ -1,0 +1,27 @@
+GHoSt Reel — Third-Party Licenses & Notices
+==========================================
+
+GHoSt Reel itself is licensed under the MIT License (see LICENSE).
+
+1. stable-diffusion.cpp (master-1278-f5917dd)
+   License: MIT License
+   Repository: https://github.com/leejet/stable-diffusion.cpp
+   Bundled binary: engines/vulkan/sd-server.exe (Vulkan baseline only).
+   Note: Optional NVIDIA CUDA 12.8 and AMD ROCm 10.1 packs are downloaded
+   separately on demand by the user and are NOT bundled in this release.
+
+2. FFmpeg (Windows LGPL Shared Build)
+   License: GNU Lesser General Public License v2.1 or later (LGPL-2.1+)
+   Source: https://github.com/BtbN/FFmpeg-Builds (win64-lgpl-shared)
+   Bundled binaries: engines/ffmpeg/ffmpeg.exe, ffprobe.exe, and LGPL DLLs.
+   Note: Built WITHOUT --enable-gpl (no libx264/libx265). Encoding uses
+   Windows Media Foundation (h264_mf) with libopenh264 fallback and native AAC.
+   See engines/ffmpeg/LICENSE.txt for the full FFmpeg license notice.
+
+3. Core Python Runtime Dependencies
+   - FastAPI (MIT License) — https://github.com/fastapi/fastapi
+   - Uvicorn (BSD-3-Clause License) — https://github.com/encode/uvicorn
+   - Pydantic (MIT License) — https://github.com/pydantic/pydantic
+   - PyWebView (BSD-3-Clause License) — https://github.com/r0x0r/pywebview
+   - Requests (Apache License 2.0) — https://github.com/psf/requests
+   - PyInstaller Bootloader (GPLv2 with bootloader exception permitting MIT apps)

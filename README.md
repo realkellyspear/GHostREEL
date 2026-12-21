@@ -78,4 +78,4 @@ python package_release.py
 
 ## Publisher & Contact
 
-Built and published by **Wilde Mind Press** ([wildemindpress.com](https://www.wildemindpress.com)). If you run into a weird GPU edge case, break something fun, or just want to say hi, open an issue right here at [github.com/realkellyspear/GHostREEL](https://github.com/realkellyspear/GHostREEL) or email [info@wildemindpress.com](mailto:info@wildemindpress.com).
+Built and published by [**Wilde Mind Press**](https://www.wildemindpress.com). If you run into a weird GPU edge case, break something fun, or just want to say hi, open an issue right here at [github.com/realkellyspear/GHostREEL](https://github.com/realkellyspear/GHostREEL) or email [info@wildemindpress.com](mailto:info@wildemindpress.com).

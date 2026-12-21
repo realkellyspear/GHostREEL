@@ -2,9 +2,9 @@
   <img src="assets/GR_Banner.png" alt="GHostREEL">
 </p>
 
-<p align="center"> <b>
-  A portable, zero-dependency Windows 11 desktop studio for local AI image and video generation.
-</b> </p>
+<p align="center">
+  <b>A portable, zero-dependency Windows 11 desktop studio for local AI image and video generation.</b>
+</p>
 
 ---
 
@@ -15,6 +15,19 @@ If you have ever tried to run local AI image or video generation on Windows, you
 GHostREEL skips all of that. It is a free, open-source (MIT) Windows 11 desktop app that lets you generate images and videos directly on your own GPU with ZERO Python setup, ZERO Docker containers, and ZERO cloud subscriptions. Unzip it, double-click the exe, download a model inside the app, and start rendering. Once your models are on your drive, everything runs 100% offline.
 
 Under the hood, it is not a toy wrapper. GHostREEL pairs a lightweight native desktop shell (Edge WebView2 talking to a local loopback FastAPI server on `127.0.0.1`) with [`stable-diffusion.cpp`](https://github.com/leejet/stable-diffusion.cpp) (`sd-server`) running on Vulkan by default. Before anything loads, a 3-phase **`CHECK FIT`** estimator measures your actual GPU VRAM and system RAM, then picks the safest spot on a 7-rung out-of-memory fallback ladder so models adapt cleanly to your hardware instead of immediately crashing your machine.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/ghostreel_ss1.png" alt="GHostREEL Screenshot 1" width="100%"></td>
+    <td width="50%"><img src="assets/ghostreel_ss2.png" alt="GHostREEL Screenshot 2" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/ghostreel_ss3.jpg" alt="GHostREEL Screenshot 3" width="100%"></td>
+    <td width="50%"><img src="assets/ghostreel_ss4.png" alt="GHostREEL Screenshot 4" width="100%"></td>
+  </tr>
+</table>
 
 ## What You Actually Get
 
@@ -44,3 +57,25 @@ pip install -r requirements.txt
 pip install pillow httpx
 
 python ghost_reel.py
+```
+
+To run the full unit test suite:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+To stage the pinned Vulkan `sd-server.exe` and verified LGPL FFmpeg shared build, compile `dist/GHoStReel/GHoStReel.exe`, and package `release/GHoStReel-v0.1.0-win64-portable.zip` with its SHA-256 checksum manifest:
+
+```powershell
+python build_reel.py
+python package_release.py
+```
+
+## License & Third-Party Notices
+
+**GHostREEL** is released under the **MIT License** (see [`LICENSE`](LICENSE)). Third-party components, including **`stable-diffusion.cpp`** (MIT) and **FFmpeg** (Windows **LGPL-2.1+** shared build compiled without `--enable-gpl` and with zero `libx264`/`libx265` encoders), are documented in [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt). Any AI model weights you download carry their own upstream licenses, which are displayed as badges right inside the app and saved alongside the bundles where required.
+
+## Publisher & Contact
+
+Built and published by **Wilde Mind Press** ([wildemindpress.com](https://www.wildemindpress.com)). If you run into a weird GPU edge case, break something fun, or just want to say hi, open an issue right here at [github.com/realkellyspear/GHostREEL](https://github.com/realkellyspear/GHostREEL) or email [info@wildemindpress.com](mailto:info@wildemindpress.com).

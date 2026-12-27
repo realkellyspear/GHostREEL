@@ -117,25 +117,25 @@ class TestFrozenPaths(unittest.TestCase):
 
             with mock.patch.object(sys, "frozen", True, create=True), \
                  mock.patch.object(sys, "_MEIPASS", str(fake_meipass), create=True), \
-                 mock.patch.object(sys, "executable", str(fake_install / "GHoStReel.exe")), \
+                 mock.patch.object(sys, "executable", str(fake_install / "GHostREEL.exe")), \
                  mock.patch.dict(os.environ, {"LOCALAPPDATA": str(fake_local), "GHOST_REEL_DATA_DIR": ""}, clear=False):
                 self.assertTrue(reel_paths.is_frozen())
                 self.assertEqual(reel_paths.get_resource_dir(), fake_meipass.resolve())
                 self.assertEqual(reel_paths.get_install_dir(), fake_install.resolve())
-                self.assertEqual(reel_paths.get_data_dir(), fake_local / "GHoStReel")
+                self.assertEqual(reel_paths.get_data_dir(), fake_local / "GHostREEL")
                 self.assertEqual(
                     reel_paths.resolve_resource("ghost_reel.html"),
                     (fake_meipass / "ghost_reel.html").resolve(),
                 )
 
                 mgr = engine_manager.EngineManager(
-                    root_dir=fake_local / "GHoStReel",
+                    root_dir=fake_local / "GHostREEL",
                     manifest_path=ROOT / "catalog" / "engine_manifest.json",
                     install_dir=fake_install,
                 )
                 self.assertEqual(mgr._get_active_exe("vulkan"), bundled_sd)
 
-            # GHOST_REEL_DATA_DIR overrides %LOCALAPPDATA%\GHoStReel
+            # GHOST_REEL_DATA_DIR overrides %LOCALAPPDATA%\GHostREEL
             with mock.patch.object(sys, "frozen", True, create=True), \
                  mock.patch.dict(os.environ, {"GHOST_REEL_DATA_DIR": str(fake_override)}, clear=False):
                 self.assertEqual(reel_paths.get_data_dir(), fake_override)
@@ -152,9 +152,9 @@ class TestPackagingArtifacts(unittest.TestCase):
             self.assertIn(expected, sizes)
 
     def test_dist_bundle_has_licenses_and_lgpl_ffmpeg(self) -> None:
-        dist_dir = ROOT / "dist" / "GHoStReel"
-        if not (dist_dir / "GHoStReel.exe").is_file():
-            self.skipTest("dist/GHoStReel not built yet")
+        dist_dir = ROOT / "dist" / "GHostREEL"
+        if not (dist_dir / "GHostREEL.exe").is_file():
+            self.skipTest("dist/GHostREEL not built yet")
         self.assertTrue((dist_dir / "LICENSE").is_file())
         self.assertTrue((dist_dir / "THIRD_PARTY_LICENSES.txt").is_file())
         self.assertTrue((dist_dir / "_internal" / "assets" / "app_title_banner.png").is_file())
@@ -461,7 +461,7 @@ class TestInfoModalAndExternalLinks(unittest.TestCase):
                 self.assertEqual(info_resp.status_code, 200)
                 info = info_resp.json()
                 self.assertEqual(info["name"], "GHostREEL")
-                self.assertEqual(info["tagline"], "GPU HOST to RENDER EVERYTHING EXPLICITLY LOCALLY")
+                self.assertEqual(info["tagline"], "GPU HOSTED RENDERING ENGINE for EVERYTHING LOCAL")
                 self.assertEqual(info["version"], __version__)
                 self.assertEqual(info["engine"], "sd-server")
                 self.assertIn("active_backend", info)
@@ -513,7 +513,7 @@ class TestInfoModalAndExternalLinks(unittest.TestCase):
             'id="helpBtn"',
             'id="helpModal"',
             'id="helpModalClose"',
-            "GPU HOST to RENDER EVERYTHING EXPLICITLY LOCALLY",
+            "GPU HOSTED RENDERING ENGINE for EVERYTHING LOCAL",
             "The Basics",
             "Advanced Options",
             "Negative Prompt",

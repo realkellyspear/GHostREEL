@@ -52,7 +52,7 @@ def build_remux_command(
     encoder = str(video_encoder).strip().lower()
     if encoder in FORBIDDEN_ENCODERS:
         raise ValueError(
-            f"Forbidden GPL encoder '{encoder}' is disabled in GHoSt Reel. "
+            f"Forbidden GPL encoder '{encoder}' is disabled in GHostREEL. "
             f"Use one of: {', '.join(SUPPORTED_ENCODERS)}."
         )
     if encoder not in SUPPORTED_ENCODERS:

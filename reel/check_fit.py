@@ -722,7 +722,7 @@ def filter_catalog_for_hardware(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="GHoSt Reel 3-Phase CHECK FIT analyzer")
+    parser = argparse.ArgumentParser(description="GHostREEL 3-Phase CHECK FIT analyzer")
     parser.add_argument("--bundle", required=True, help="Bundle ID from catalog/bundles.json")
     parser.add_argument("--backend", default="vulkan", help="Active backend (vulkan, cuda12, rocm10, cpu)")
     parser.add_argument("--manifest", default=str(DEFAULT_MANIFEST_PATH), help="Path to bundles.json")

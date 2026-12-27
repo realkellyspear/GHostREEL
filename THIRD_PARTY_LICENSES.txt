@@ -1,7 +1,7 @@
-GHoSt Reel — Third-Party Licenses & Notices
+GHostREEL — Third-Party Licenses & Notices
 ==========================================
 
-GHoSt Reel itself is licensed under the MIT License (see LICENSE).
+GHostREEL itself is licensed under the MIT License (see LICENSE).
 
 1. stable-diffusion.cpp (master-1278-f5917dd)
    License: MIT License

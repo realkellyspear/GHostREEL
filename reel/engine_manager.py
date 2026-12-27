@@ -71,7 +71,7 @@ def _download_with_resume(
 
     part_path = dest_path.with_name(f"{dest_path.name}.part")
     existing = part_path.stat().st_size if part_path.is_file() else 0
-    headers = {"User-Agent": "GHostReeL/0.1.0"}
+    headers = {"User-Agent": "GHostREEL/0.1.0"}
     if existing > 0:
         headers["Range"] = f"bytes={existing}-"
 
@@ -97,7 +97,7 @@ def _download_with_resume(
             part_path.unlink(missing_ok=True)
             with requests.get(
                 url,
-                headers={"User-Agent": "GHostReeL/0.1.0"},
+                headers={"User-Agent": "GHostREEL/0.1.0"},
                 stream=True,
                 timeout=(20, 120),
                 allow_redirects=True,
@@ -366,7 +366,7 @@ class EngineManager:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="GHostReeL sd-server engine manager")
+    parser = argparse.ArgumentParser(description="GHostREEL sd-server engine manager")
     parser.add_argument("--backend", default="vulkan", help="Backend pack (vulkan, cuda12, rocm10, cpu)")
     parser.add_argument("--smoke-test", action="store_true", help="Ensure engine and run live health check")
     args = parser.parse_args()

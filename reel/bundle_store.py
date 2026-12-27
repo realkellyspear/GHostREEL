@@ -88,7 +88,7 @@ def get_media_root(
     default_root: Path = DEFAULT_MEDIA_ROOT,
     registry_path: Optional[Path] = None,
 ) -> Path:
-    """Return configured GHoSt Reel media_root, falling back to default_root."""
+    """Return configured GHostREEL media_root, falling back to default_root."""
     data = load_suite_registry(registry_path)
     configured = str(data.get("media_root") or "").strip()
     if configured:
@@ -408,7 +408,7 @@ class BundleStore:
                 )
 
         hasher, resume_offset = _compute_part_hash_and_size()
-        headers = {"User-Agent": "GHostReeL/0.1.0"}
+        headers = {"User-Agent": "GHostREEL/0.1.0"}
         if resume_offset > 0:
             headers["Range"] = f"bytes={resume_offset}-"
 
@@ -419,7 +419,7 @@ class BundleStore:
                 part_path.unlink(missing_ok=True)
                 with requests.get(
                     url,
-                    headers={"User-Agent": "GHostReeL/0.1.0"},
+                    headers={"User-Agent": "GHostREEL/0.1.0"},
                     stream=True,
                     timeout=timeout,
                     allow_redirects=True,

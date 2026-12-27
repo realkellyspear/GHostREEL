@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""GHoSt Reel — Loopback FastAPI control plane & PyWebView desktop shell.
+"""GHostREEL — Loopback FastAPI control plane & PyWebView desktop shell.
 
 Strictly binds to 127.0.0.1 (port range 5575+) and never binds to 0.0.0.0.
 """
@@ -117,7 +117,7 @@ def _default_media_root(app_dir: Path, registry_path: Path) -> Path:
                         except OSError:
                             continue
                 if best_drive is not None:
-                    return Path(f"{best_drive}\\GHoStReelModels")
+                    return Path(f"{best_drive}\\GHostREELModels")
         except Exception:
             pass
     return app_dir / "models"
@@ -770,7 +770,7 @@ def create_app(runtime: Optional[ReelRuntime] = None) -> FastAPI:
     def api_info() -> Dict[str, Any]:
         return {
             "name": "GHostREEL",
-            "tagline": "GPU HOST to RENDER EVERYTHING EXPLICITLY LOCALLY",
+            "tagline": "GPU HOSTED RENDERING ENGINE for EVERYTHING LOCAL",
             "version": __version__,
             "engine": "sd-server",
             "active_backend": str(rt.settings.get("active_backend", "vulkan")),
@@ -1031,7 +1031,7 @@ app = create_app()
 def main() -> int:
     if sys.platform == "win32":
         try:
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("GHoStReel.App.1")
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("GHostREEL.App.1")
         except Exception:
             pass
 

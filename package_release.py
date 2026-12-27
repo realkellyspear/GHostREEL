@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Package GHoSt Reel release archive, checksum manifest, licenses, and Inno script."""
+"""Package GHostREEL release archive, checksum manifest, licenses, and Inno script."""
 from __future__ import annotations
 
 import hashlib
@@ -13,7 +13,7 @@ import zipfile
 from reel import __version__
 
 ROOT = Path(__file__).resolve().parent
-DIST_DIR = ROOT / "dist" / "GHoStReel"
+DIST_DIR = ROOT / "dist" / "GHostREEL"
 RELEASE_DIR = ROOT / "release"
 EXCLUDE_DIRS = {"outputs", ".venv", "tests", "__pycache__", "_cache"}
 EXCLUDE_EXTS = {".log", ".part", ".pyc"}
@@ -33,10 +33,10 @@ def _sha256_file(path: Path) -> str:
 def write_third_party_licenses(dest_path: Path) -> Path:
     manifest = json.loads((ROOT / "catalog" / "engine_manifest.json").read_text(encoding="utf-8"))
     pinned_tag = manifest.get("pinned_tag", "unknown")
-    text = f"""GHoSt Reel — Third-Party Licenses & Notices
+    text = f"""GHostREEL — Third-Party Licenses & Notices
 ==========================================
 
-GHoSt Reel itself is licensed under the MIT License (see LICENSE).
+GHostREEL itself is licensed under the MIT License (see LICENSE).
 
 1. stable-diffusion.cpp ({pinned_tag})
    License: MIT License
@@ -67,21 +67,21 @@ GHoSt Reel itself is licensed under the MIT License (see LICENSE).
 
 
 def write_inno_script(dest_path: Path, version: str) -> Path:
-    iss = f"""#define MyAppName "GHoSt Reel"
+    iss = f"""#define MyAppName "GHostREEL"
 #define MyAppVersion "{version}"
-#define MyAppPublisher "Kelly Spear"
-#define MyAppExeName "GHoStReel.exe"
+#define MyAppPublisher "Kelly Spear / Wilde Mind Press"
+#define MyAppExeName "GHostREEL.exe"
 
 [Setup]
 AppId={{{{7B4F6B2D-9B7A-4F8B-A1E2-3D4C5E6F7A8B}}}}
 AppName={{#MyAppName}}
 AppVersion={{#MyAppVersion}}
 AppPublisher={{#MyAppPublisher}}
-DefaultDirName={{autopf}}\\GHoStReel
+DefaultDirName={{autopf}}\\GHostREEL
 DefaultGroupName={{#MyAppName}}
 DisableProgramGroupPage=yes
 OutputDir=.
-OutputBaseFilename=GHoStReel-v{{#MyAppVersion}}-win64-setup
+OutputBaseFilename=GHostREEL-v{{#MyAppVersion}}-win64-setup
 SetupIconFile=..\\assets\\ghost_reel.ico
 Compression=lzma2/max
 SolidCompression=yes
@@ -89,7 +89,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 LicenseFile=..\\LICENSE
 
 [Files]
-Source: "..\\dist\\GHoStReel\\*"; DestDir: "{{app}}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\\dist\\GHostREEL\\*"; DestDir: "{{app}}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{{group}}\\{{#MyAppName}}"; Filename: "{{app}}\\{{#MyAppExeName}}"
@@ -106,15 +106,15 @@ Filename: "{{app}}\\{{#MyAppExeName}}"; Description: "Launch {{#MyAppName}}"; Fl
 
 
 def package() -> dict:
-    if not (DIST_DIR / "GHoStReel.exe").is_file():
-        raise FileNotFoundError(f"Built executable not found: {DIST_DIR / 'GHoStReel.exe'}. Run build_reel.py first.")
+    if not (DIST_DIR / "GHostREEL.exe").is_file():
+        raise FileNotFoundError(f"Built executable not found: {DIST_DIR / 'GHostREEL.exe'}. Run build_reel.py first.")
 
     RELEASE_DIR.mkdir(parents=True, exist_ok=True)
     notices_path = write_third_party_licenses(ROOT / "THIRD_PARTY_LICENSES.txt")
     shutil.copy2(ROOT / "LICENSE", DIST_DIR / "LICENSE")
     shutil.copy2(notices_path, DIST_DIR / "THIRD_PARTY_LICENSES.txt")
 
-    zip_name = f"GHoStReel-v{__version__}-win64-portable.zip"
+    zip_name = f"GHostREEL-v{__version__}-win64-portable.zip"
     zip_path = RELEASE_DIR / zip_name
     if zip_path.exists():
         zip_path.unlink()
@@ -130,7 +130,7 @@ def package() -> dict:
                 continue
             if path.suffix.lower() in EXCLUDE_EXTS:
                 continue
-            arcname = Path("GHoStReel") / rel
+            arcname = Path("GHostREEL") / rel
             zf.write(path, arcname=str(arcname))
             file_count += 1
             uncompressed_bytes += path.stat().st_size
@@ -141,17 +141,17 @@ def package() -> dict:
     sha_path = RELEASE_DIR / f"{zip_name}.sha256"
     sha_path.write_text(f"{zip_sha}  {zip_name}\n", encoding="utf-8")
 
-    iss_path = write_inno_script(RELEASE_DIR / "GHoStReel.iss", __version__)
+    iss_path = write_inno_script(RELEASE_DIR / "GHostREEL.iss", __version__)
     iscc = shutil.which("ISCC") or shutil.which("iscc")
     installer_path = None
     if iscc:
         subprocess.check_call([iscc, str(iss_path)], cwd=RELEASE_DIR)
-        candidate = RELEASE_DIR / f"GHoStReel-v{__version__}-win64-setup.exe"
+        candidate = RELEASE_DIR / f"GHostREEL-v{__version__}-win64-setup.exe"
         if candidate.is_file():
             installer_path = str(candidate)
 
     manifest = {
-        "name": "GHoSt Reel",
+        "name": "GHostREEL",
         "version": __version__,
         "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "archive": zip_name,

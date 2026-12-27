@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MIT
-"""Frozen-bundle and portable-mode path resolution for GHoSt Reel.
+"""Frozen-bundle and portable-mode path resolution for GHostREEL.
 
 Read-only resources (ghost_reel.html, assets/, catalog/) resolve via sys._MEIPASS
 when frozen. Writable state (engines/, outputs/, settings, logs) routes to
-%LOCALAPPDATA%\\GHoStReel (or GHOST_REEL_DATA_DIR when set) so the app runs
+%LOCALAPPDATA%\\GHostREEL (or GHOST_REEL_DATA_DIR when set) so the app runs
 cleanly from read-only install folders such as Program Files.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 import sys
 
-APP_FOLDER_NAME = "GHoStReel"
+APP_FOLDER_NAME = "GHostREEL"
 
 
 def is_frozen() -> bool:
@@ -21,7 +21,7 @@ def is_frozen() -> bool:
 
 
 def get_install_dir() -> Path:
-    """Return the read-only install directory (beside GHoStReel.exe when frozen)."""
+    """Return the read-only install directory (beside GHostREEL.exe when frozen)."""
     if is_frozen():
         return Path(sys.executable).resolve().parent
     return Path(__file__).resolve().parent.parent

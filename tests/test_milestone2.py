@@ -145,7 +145,7 @@ class TestBundleStore(unittest.TestCase):
         self.assertTrue(ok_res["is_os_drive"])
 
     def test_resumable_range_download_sha256_mismatch_and_notices(self) -> None:
-        payload = b"GHostReeL!" * 2048  # 20,480 bytes
+        payload = b"GHostREEL!" * 2048  # 20,480 bytes
         good_sha = hashlib.sha256(payload).hexdigest()
         bad_sha = "0" * 64
         range_headers_seen: list[str] = []

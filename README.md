@@ -41,9 +41,9 @@ The interface sticks to a clean, high-contrast monochrome design in both **Dark*
 
 ## Quick Start (Windows Portable Release)
 
-Grab **`GHoStReel-v0.1.0-win64-portable.zip`** from [GitHub Releases](https://github.com/realkellyspear/GHostREEL/releases) and extract it somewhere with normal write permissions (skip `Program Files`). Double-click **`GHoStReel.exe`** to launch. Head to **Models** in the sidebar, download a bundle that fits your GPU, switch back to **Studio**, type a prompt, and hit **Generate**.
+Grab **`GHostREEL-v0.1.0-win64-portable.zip`** from [GitHub Releases](https://github.com/realkellyspear/GHostREEL/releases) and extract it somewhere with normal write permissions (skip `Program Files`). Double-click **`GHostREEL.exe`** to launch. Head to **Models** in the sidebar, download a bundle that fits your GPU, switch back to **Studio**, type a prompt, and hit **Generate**.
 
-> **Tip:** App settings, engine packs, and logs live in `%LOCALAPPDATA%\GHoStReel` (or wherever you point `GHOST_REEL_DATA_DIR`), and all generated media goes straight to whatever **Output Folder** you set in Settings.
+> **Tip:** App settings, engine packs, and logs live in `%LOCALAPPDATA%\GHostREEL` (or wherever you point `GHOST_REEL_DATA_DIR`), and all generated media goes straight to whatever **Output Folder** you set in Settings.
 
 ## Running from Source
 
@@ -65,7 +65,7 @@ To run the full unit test suite:
 python -m unittest discover -s tests -v
 ```
 
-To stage the pinned Vulkan `sd-server.exe` and verified LGPL FFmpeg shared build, compile `dist/GHoStReel/GHoStReel.exe`, and package `release/GHoStReel-v0.1.0-win64-portable.zip` with its SHA-256 checksum manifest:
+To stage the pinned Vulkan `sd-server.exe` and verified LGPL FFmpeg shared build, compile `dist/GHostREEL/GHostREEL.exe`, and package `release/GHostREEL-v0.1.0-win64-portable.zip` with its SHA-256 checksum manifest:
 
 ```powershell
 python build_reel.py

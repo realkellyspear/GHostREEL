@@ -36,13 +36,13 @@ def release_peer_vram(
     settle_sec: float = 0.4,
     probe_fn: Callable[[], Dict[str, Any]] = probe_hardware,
 ) -> Dict[str, Any]:
-    """Ask running GHoSt suite peers on 127.0.0.1:5555..5564 to release GPU VRAM.
+    """Ask running GHost suite peers on 127.0.0.1:5555..5564 to release GPU VRAM.
 
     Loopback requests omit any Origin header so peers like GHostPCP authorize them
     via local loopback trust.
     """
     released_peers: List[Dict[str, Any]] = []
-    headers = {"User-Agent": "GHostReeL/0.1.0"}
+    headers = {"User-Agent": "GHostREEL/0.1.0"}
 
     for port in ports:
         if exclude_port is not None and int(port) == int(exclude_port):

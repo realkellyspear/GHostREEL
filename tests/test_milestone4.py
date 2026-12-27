@@ -144,7 +144,7 @@ class TestFastApiControlPlane(unittest.TestCase):
     def test_suite_handoff_and_core_apis(self) -> None:
         st = self.client.get("/v1/status")
         self.assertEqual(st.status_code, 200)
-        self.assertEqual(st.json()["engine"], "GHoSt-Reel")
+        self.assertEqual(st.json()["engine"], "GHostREEL")
 
         self.assertEqual(self.client.post("/v1/unload").status_code, 200)
         self.assertEqual(self.client.post("/internal/release-vram").status_code, 200)

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Zero-dependency Windows 11 ctypes hardware prober for GHostReeL.
+"""Zero-dependency Windows 11 ctypes hardware prober for GHostREEL.
 
 Queries System RAM/CPU (kernel32.dll), physical GPU adapters (dxgi.dll),
 NVIDIA compute capability & live dedicated VRAM (nvml.dll / nvcuda.dll),
@@ -569,9 +569,9 @@ def _probe_vulkan() -> Dict[str, Any]:
         app_info = _VkApplicationInfo(
             sType=VK_STRUCTURE_TYPE_APPLICATION_INFO,
             pNext=None,
-            pApplicationName=b"GHostReeL",
+            pApplicationName=b"GHostREEL",
             applicationVersion=1,
-            pEngineName=b"GHostReeL",
+            pEngineName=b"GHostREEL",
             engineVersion=1,
             apiVersion=VK_API_VERSION_1_2,
         )

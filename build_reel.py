@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: MIT
-"""Build the standalone zero-Python GHoSt Reel Windows bundle (dist/GHoStReel/).
+"""Build the standalone zero-Python GHostREEL Windows bundle (dist/GHostREEL/).
 
 Run from the repository root:
     python build_reel.py
 
 Generates assets/ghost_reel.ico from assets/ghost_reel_white.png, stages the
 pinned Vulkan sd-server.exe and an authentic LGPL FFmpeg build, and packages
-GHoStReel.exe via PyInstaller (--onedir --windowed).
+GHostREEL.exe via PyInstaller (--onedir --windowed).
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from reel.job_object import CREATE_NO_WINDOW
 
 ROOT = Path(__file__).resolve().parent
 ASSETS_DIR = ROOT / "assets"
-DIST_DIR = ROOT / "dist" / "GHoStReel"
+DIST_DIR = ROOT / "dist" / "GHostREEL"
 WORK_DIR = ROOT / "build"
 ICON_SIZES = [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
 
@@ -93,7 +93,7 @@ def stage_lgpl_ffmpeg(dest_dir: Path, cache_dir: Path) -> Path:
         return ffmpeg_exe
 
     rel_url = "https://api.github.com/repos/BtbN/FFmpeg-Builds/releases/latest"
-    resp = requests.get(rel_url, headers={"User-Agent": "GHostReeL-Builder/0.1"}, timeout=20)
+    resp = requests.get(rel_url, headers={"User-Agent": "GHostREEL-Builder/0.1"}, timeout=20)
     resp.raise_for_status()
     assets = resp.json().get("assets", [])
 
@@ -200,7 +200,7 @@ def build() -> Path:
         "--clean",
         "--onedir",
         "--windowed",
-        "--name", "GHoStReel",
+        "--name", "GHostREEL",
         "--distpath", str(ROOT / "dist"),
         "--workpath", str(WORK_DIR),
         "--specpath", str(ROOT),
@@ -223,14 +223,14 @@ def build() -> Path:
     print("[build] Running PyInstaller...")
     subprocess.check_call(cmd, cwd=ROOT)
 
-    # Stage pinned Vulkan sd-server runtime next to GHoStReel.exe (read-only install dir).
+    # Stage pinned Vulkan sd-server runtime next to GHostREEL.exe (read-only install dir).
     dist_vulkan = DIST_DIR / "engines" / "vulkan"
     dist_vulkan.mkdir(parents=True, exist_ok=True)
     for item in sd_server_exe.parent.iterdir():
         if item.is_file() and (item.suffix.lower() in {".exe", ".dll"} or item.name.lower() == "license"):
             shutil.copy2(item, dist_vulkan / item.name)
 
-    # Stage verified LGPL FFmpeg runtime next to GHoStReel.exe.
+    # Stage verified LGPL FFmpeg runtime next to GHostREEL.exe.
     dist_ffmpeg = DIST_DIR / "engines" / "ffmpeg"
     dist_ffmpeg.mkdir(parents=True, exist_ok=True)
     for item in ffmpeg_stage.iterdir():
@@ -240,7 +240,7 @@ def build() -> Path:
     if WORK_DIR.is_dir():
         shutil.rmtree(WORK_DIR, ignore_errors=True)
 
-    exe_path = DIST_DIR / "GHoStReel.exe"
+    exe_path = DIST_DIR / "GHostREEL.exe"
     total_mb = _dir_size_bytes(DIST_DIR) / (1024 * 1024)
     exe_mb = exe_path.stat().st_size / (1024 * 1024)
     print(f"[build] Built {exe_path} ({exe_mb:.2f} MB exe, {total_mb:.2f} MB total onedir)")

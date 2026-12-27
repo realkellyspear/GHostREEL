@@ -294,7 +294,7 @@ class SdServerAdapter(MediaBackendAdapter):
         running = self.is_running()
         with self._lock:
             return {
-                "engine": "GHoSt-Reel",
+                "engine": "GHostREEL",
                 "backend": self._active_backend,
                 "running": running,
                 "state": "loaded" if (running and self._current_bundle_id) else "idle",

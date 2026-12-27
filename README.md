@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/GR_Banner.png" alt="GHostREEL">
+<img width="3200" height="1268" alt="GHostREEL" src="https://github.com/user-attachments/assets/b3602386-b608-46b2-b92f-40525561c2c8" />
 </p>
 
 <p align="center">
